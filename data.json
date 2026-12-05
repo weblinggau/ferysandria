@@ -1,0 +1,1440 @@
+{
+ "profile": {
+  "first": "Renaldi",
+  "last": "Saputra",
+  "name": "Renaldi Saputra",
+  "title": "Graphic & Motion Designer",
+  "title_en": "Graphic & Motion Designer",
+  "about_en": "I am a graphic and motion designer. I work on 3D product motion, blocking and previz in Blender, AI-driven commercials, and design for social media and print.",
+  "about": "Saya desainer grafis dan motion designer. Saya mengerjakan product motion 3D, blocking dan previz di Blender, TVC berbasis AI, sampai desain untuk sosial media dan materi cetak.",
+  "photo": "profil.jpg",
+  "reel": {
+   "a": "showreel_16x9.mp4",
+   "p": "showreel_poster.jpg"
+  },
+  "wa": "6285774666341",
+  "waText": "085774666341",
+  "ig": "komengsteffi",
+  "email": "Reynaldisya1998@gmail.com",
+  "site": "https://claude.ai/artifact/AKCthSBbs6G7mJw3gCitHo"
+ },
+ "works": [
+  {
+   "id": "wmwbh3qrpx8s0",
+   "title": "STAR — Chrome Poster Exploration",
+   "title_en": "",
+   "year": "2026",
+   "cat": "Desain Grafis",
+   "sub": "Personal Project",
+   "brand": "Personal",
+   "desc": "Eksplorasi poster bergaya editorial-Y2K dengan judul “ST★R” berefek chrome biru-perak. Fokus utama desain ini ada di permainan tekstur metalik pada tipografi: bevel dalam, kilau bergelombang, dan kontras tajam, dipadukan dengan latar gradasi merah-oranye yang hangat. Bintang chrome yang menempel di kacamata model jadi titik fokus, ditambah sentuhan halftone, film grain, dan detail tipografi kecil ala poster fashion biar nuansanya terasa “spotlight” dan berkarakter.",
+   "desc_en": "",
+   "link": "",
+   "media": [
+    {
+     "a": "mwbh3lay_poster-star-v5.png",
+     "t": "img",
+     "w": 1080,
+     "h": 1350
+    }
+   ]
+  },
+  {
+   "id": "wmw36ket0du7l",
+   "title": "Desain Kaos: Pray Hard Work Hard",
+   "title_en": "",
+   "year": "2026",
+   "cat": "Ilustrasi Digital",
+   "sub": "",
+   "brand": "Personal",
+   "desc": "Desain artwork kaos pesanan klien untuk koleksi clothing bertema \"Pray Hard, Work Hard\". Klien ingin pesan semangat doa dan kerja keras dikemas dengan gaya streetwear yang berani. Ilustrasi digambar manual dari sketsa line art hingga pewarnaan penuh: sosok tengkorak berpeci yang duduk bersila, dikelilingi tumpukan buku, laptop, sinar matahari, dan awan. Gaya vintage tattoo flash dengan outline tebal, palet hangat, dan tipografi custom bergerigi. Video menampilkan proses timelapse dari sketsa sampai artwork jadi, berdampingan dengan hasil akhirnya di mockup kaos.",
+   "desc_en": "",
+   "link": "",
+   "media": [
+    {
+     "a": "mw36k67y_sketch-timelapse-16x9.mp4",
+     "t": "video",
+     "p": "mw36ka69_poster.jpg",
+     "w": 1920,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "id": "wkatwarehouse",
+   "title": "Katalog Merch: Warehouse Buitenzorg",
+   "title_en": "Merch Catalog: Warehouse Buitenzorg",
+   "year": "2026",
+   "cat": "Desain Grafis",
+   "sub": "Desain Kaos",
+   "brand": "Warehouse Buitenzorg",
+   "desc": "Desain katalog pre-order kaos oversize 4 halaman 9:16 (cover, front, on body, size chart). Tema dark fantasy gothic: latar hitam bertekstur, glow bulan merah, dan tipografi blackletter mengikuti artwork prajurit undead dan anak warehouse.",
+   "desc_en": "A 4-page 9:16 pre-order catalog for an oversized tee (cover, front, on body, size chart). Dark fantasy gothic treatment: textured black, red moon glow and blackletter type to match the undead warrior artwork.",
+   "link": "",
+   "media": [
+    {
+     "a": "kat_warehouse_1.jpg",
+     "t": "img",
+     "w": 1080,
+     "h": 1920
+    },
+    {
+     "a": "kat_warehouse_2.jpg",
+     "t": "img",
+     "w": 1080,
+     "h": 1920
+    },
+    {
+     "a": "kat_warehouse_3.jpg",
+     "t": "img",
+     "w": 1080,
+     "h": 1920
+    },
+    {
+     "a": "kat_warehouse_4.jpg",
+     "t": "img",
+     "w": 1080,
+     "h": 1920
+    }
+   ]
+  },
+  {
+   "id": "wkatsouthjabo",
+   "title": "Katalog Merch: SPX South Jabo Campaign 11.11",
+   "title_en": "Merch Catalog: SPX South Jabo Campaign 11.11",
+   "year": "2026",
+   "cat": "Desain Grafis",
+   "sub": "Desain Kaos",
+   "brand": "SPX South Jabo",
+   "desc": "Desain katalog pre-order kaos 4 halaman 9:16 bertema One Piece: latar poster WANTED, aksen oranye SPX, dan kartu krem ala kertas buronan. Dilengkapi versi motion 25 detik dengan musik original dan transisi sesuai beat.",
+   "desc_en": "A 4-page 9:16 One Piece-themed pre-order tee catalog: WANTED-poster background, SPX orange accents and parchment cards. Comes with a 25-second motion version with original music and beat-synced transitions.",
+   "link": "",
+   "media": [
+    {
+     "a": "kat_southjabo_1.jpg",
+     "t": "img",
+     "w": 1080,
+     "h": 1920
+    },
+    {
+     "a": "kat_southjabo_2.jpg",
+     "t": "img",
+     "w": 1080,
+     "h": 1920
+    },
+    {
+     "a": "kat_southjabo_3.jpg",
+     "t": "img",
+     "w": 1080,
+     "h": 1920
+    },
+    {
+     "a": "kat_southjabo_4.jpg",
+     "t": "img",
+     "w": 1080,
+     "h": 1920
+    },
+    {
+     "a": "motion_southjabo.mp4",
+     "t": "video",
+     "p": "motion_southjabo_poster.jpg",
+     "w": 1080,
+     "h": 1920
+    }
+   ]
+  },
+  {
+   "id": "wkatheroes",
+   "title": "Katalog Merch: Lex ID Heroes Late Game",
+   "title_en": "Merch Catalog: Lex ID Heroes Late Game",
+   "year": "2026",
+   "cat": "Desain Grafis",
+   "sub": "Desain Kaos",
+   "brand": "Lex ID",
+   "desc": "Desain katalog pre-order kaos oversize 4 halaman 9:16 (cover, front, on body, size chart) untuk merch drop Lex ID. Nuansa gelap dengan aksen merah-oranye mengikuti artwork grim reaper bergaya thrash metal.",
+   "desc_en": "A 4-page 9:16 pre-order catalog for an oversized tee (cover, front, on body, size chart) for a Lex ID merch drop. Dark treatment with red-orange accents to match the thrash-metal grim reaper artwork.",
+   "link": "",
+   "media": [
+    {
+     "a": "kat_heroes_1.jpg",
+     "t": "img",
+     "w": 1080,
+     "h": 1920
+    },
+    {
+     "a": "kat_heroes_2.jpg",
+     "t": "img",
+     "w": 1080,
+     "h": 1920
+    },
+    {
+     "a": "kat_heroes_3.jpg",
+     "t": "img",
+     "w": 1080,
+     "h": 1920
+    },
+    {
+     "a": "kat_heroes_4.jpg",
+     "t": "img",
+     "w": 1080,
+     "h": 1920
+    }
+   ]
+  },
+  {
+   "id": "wmw35yppb3256",
+   "title": "Motion Logo: Pranala",
+   "title_en": "",
+   "year": "2026",
+   "cat": "3D & Motion",
+   "sub": "Motion Graphic",
+   "brand": "Pranala",
+   "desc": "Motion logo intro 9 detik untuk Pranala 2026 (proyek freelance). Kelopak logo mekar satu per satu dengan gaya bloom yang elegan, disusul teks dan badge 2026, lengkap dengan SFX. Dikerjakan di After Effects dengan shape layer dan rig yang rapi.",
+   "desc_en": "",
+   "link": "",
+   "media": [
+    {
+     "a": "mw35yg01_pranala2026-motion-logo.mp4",
+     "t": "video",
+     "p": "mw35yji9_poster.jpg",
+     "w": 1920,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "id": "wmvkplit7qyuz",
+   "title": "Pitch Deck: Company Profile Video Proposal",
+   "title_en": "",
+   "year": "2026",
+   "cat": "Desain Grafis",
+   "sub": "Pitch Deck",
+   "brand": "Basheera",
+   "desc": "Desain deck penawaran company profile video untuk Basheera Projects dari Bentala Studio: 13 slide dengan layout bersih, aksen biru, dan kartu bernomor untuk alur kerja.",
+   "desc_en": "",
+   "link": "",
+   "media": [
+    {
+     "a": "mvkpkj3a_slide-01.jpg",
+     "t": "img",
+     "w": 1920,
+     "h": 1081
+    },
+    {
+     "a": "mvkpkloy_slide-02.jpg",
+     "t": "img",
+     "w": 1920,
+     "h": 1081
+    },
+    {
+     "a": "mvkpkog7_slide-03.jpg",
+     "t": "img",
+     "w": 1920,
+     "h": 1081
+    },
+    {
+     "a": "mvkpkr73_slide-04.jpg",
+     "t": "img",
+     "w": 1920,
+     "h": 1081
+    },
+    {
+     "a": "mvkpktqb_slide-05.jpg",
+     "t": "img",
+     "w": 1920,
+     "h": 1081
+    },
+    {
+     "a": "mvkpkw77_slide-06.jpg",
+     "t": "img",
+     "w": 1920,
+     "h": 1081
+    },
+    {
+     "a": "mvkpky8d_slide-07.jpg",
+     "t": "img",
+     "w": 1920,
+     "h": 1081
+    },
+    {
+     "a": "mvkpl0uj_slide-08.jpg",
+     "t": "img",
+     "w": 1920,
+     "h": 1081
+    },
+    {
+     "a": "mvkpl34z_slide-09.jpg",
+     "t": "img",
+     "w": 1920,
+     "h": 1081
+    },
+    {
+     "a": "mvkpl56p_slide-10.jpg",
+     "t": "img",
+     "w": 1920,
+     "h": 1081
+    },
+    {
+     "a": "mvkpl7ng_slide-11.jpg",
+     "t": "img",
+     "w": 1920,
+     "h": 1081
+    },
+    {
+     "a": "mvkpla6b_slide-12.jpg",
+     "t": "img",
+     "w": 1920,
+     "h": 1081
+    },
+    {
+     "a": "mvkplcmd_slide-13.jpg",
+     "t": "img",
+     "w": 1920,
+     "h": 1081
+    }
+   ]
+  },
+  {
+   "id": "wmvkp9itz1hkr",
+   "title": "Pitch Deck & Motion Proposal: Bentala Studio × Basheera",
+   "title_en": "",
+   "year": "2026",
+   "cat": "3D & Motion",
+   "sub": "",
+   "brand": "Basheera",
+   "desc": "Desain deck penawaran dan versi motion untuk proposal company profile video Basheera Projects dari Bentala Studio. Layout bersih dengan aksen biru, kartu bernomor untuk alur kerja, dan transisi halus antar slide.",
+   "desc_en": "Pitch deck design and a motion version for Bentala Studio’s company profile video proposal to Basheera Projects. Clean layout with blue accents, numbered cards for the workflow, and smooth slide transitions.",
+   "link": "",
+   "media": [
+    {
+     "a": "mvkp8ct6_bentala-basheera-proposal-motion-20mb.mp4",
+     "t": "video",
+     "p": "mvkp8iid_poster.jpg",
+     "w": 1920,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "id": "wmvkt8zm3dsed",
+   "title": "Top Banner: Kenaikan Harga Kirim ke UK, US & Kanada",
+   "title_en": "",
+   "year": "2026",
+   "cat": "Desain Grafis",
+   "sub": "Banner & Ads",
+   "brand": "Master Bagasi",
+   "desc": "Top banner aplikasi Master Bagasi untuk mengumumkan kenaikan harga pengiriman ke Inggris, Amerika Serikat, dan Kanada mulai 1 November. Kabar harga naik dikemas jadi visual yang ceria dan mendorong pengguna segera kirim: maskot koper MB versi musim dingin meluncur di atas pita jalan, bendera ketiga negara naik bertingkat dengan panah ke atas, dan teks 3D \"1 November\" yang searah dengan angle HP. Palet mengikuti warna maskot: oranye dengan aksen biru.",
+   "desc_en": "",
+   "link": "",
+   "media": [
+    {
+     "a": "mvkt8ryt_top-banner-1-november.jpg",
+     "t": "img",
+     "w": 1920,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "id": "wmwenu3ppl0n5",
+   "title": "Barang Pulang: Kirim Barang Pindahan dari Eropa ke Indonesia",
+   "title_en": "",
+   "year": "2026",
+   "cat": "Desain Grafis",
+   "sub": "Banner & Ads",
+   "brand": "Barang Pulang",
+   "desc": "Key visual promosi untuk Barang Pulang, jasa pengiriman barang dari Eropa ke Indonesia dengan gudang di Düsseldorf, Jerman. Kampanye ini menyasar diaspora Indonesia yang akan pulang kampung, dengan pesan utama bebas bea & PPN untuk barang pindahan.\n\nDesainnya mengangkat gaya iklan super-app Indonesia. Headline 3D lime yang tebal di atas visual langit Eropa langsung menarik perhatian. Di bawahnya, kartu informasi bertingkat merangkum tiga pilihan layanan beserta estimasinya (Sea Freight 45–60 hari, Air Freight 7–14 hari, Bagasian 2–4 hari), keunggulan layanan, bukti kepercayaan berupa 1.400+ kiriman sejak 2018, dan CTA QR untuk cek tarif. Palet hijau tua dan lime diambil langsung dari identitas brand Barang Pulang.\n\nSatu key visual diadaptasi menjadi tiga format: feed 4:5, story 9:16, dan landscape 16:9. Pada format landscape, susunannya diubah jadi dua kolom (visual + headline di kiri, informasi di kanan) supaya tetap terbaca di layar lebar.",
+   "desc_en": "",
+   "link": "",
+   "media": [
+    {
+     "a": "mwentqpp_ratio-feeds.jpg",
+     "t": "img",
+     "w": 1080,
+     "h": 1350
+    },
+    {
+     "a": "mwenttmi_ratio-story.jpg",
+     "t": "img",
+     "w": 1080,
+     "h": 1920
+    },
+    {
+     "a": "mwentw83_ratio-yt.jpg",
+     "t": "img",
+     "w": 1920,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "title": "Top Banner: Winter Survival Kit",
+   "title_en": "",
+   "year": "2026",
+   "cat": "Desain Grafis",
+   "sub": "Banner & Ads",
+   "brand": "Master Bagasi",
+   "desc": "Top banner kampanye musim dingin Master Bagasi: produk Indonesia di atas salju dengan mockup aplikasi.",
+   "desc_en": "Master Bagasi winter campaign top banner: Indonesian products on snow with an app mockup.",
+   "media": [
+    {
+     "a": "tb_8.jpg",
+     "t": "img",
+     "w": 864,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "id": "s01",
+   "title": "Top Banner: Nusantara Picks in Japan",
+   "title_en": "",
+   "year": "2026",
+   "cat": "Desain Grafis",
+   "sub": "Banner & Ads",
+   "brand": "Master Bagasi",
+   "desc": "Top banner aplikasi Master Bagasi untuk kurasi produk Indonesia di Jepang: gerbang torii, produk melayang, dan headline 3D yang mencolok.",
+   "desc_en": "Master Bagasi app top banner for its curated Indonesian products in Japan: a torii gate, floating products and a bold 3D headline.",
+   "media": [
+    {
+     "a": "tb_7.jpg",
+     "t": "img",
+     "w": 849,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "title": "Lay's Classic: Crispy, Simple, Irresistible",
+   "title_en": "",
+   "year": "2026",
+   "cat": "Desain Grafis",
+   "sub": "Banner & Ads",
+   "brand": "Personal",
+   "desc": "Desain konsep key visual produk snack: komposisi produk, keripik melayang, dan ikon benefit. Bukan materi resmi brand.",
+   "desc_en": "Concept key visual for a snack product: product composition, floating chips and benefit icons. Not official brand material.",
+   "media": [
+    {
+     "a": "tb_9.jpg",
+     "t": "img",
+     "w": 865,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "title": "Wardah UV Shield: Daily Sun Protection",
+   "title_en": "",
+   "year": "2026",
+   "cat": "Desain Grafis",
+   "sub": "Banner & Ads",
+   "brand": "Personal",
+   "desc": "Desain konsep key visual skincare dengan nuansa clean dan cahaya lembut. Bukan materi resmi brand.",
+   "desc_en": "Concept skincare key visual with a clean look and soft light. Not official brand material.",
+   "media": [
+    {
+     "a": "tb_10.jpg",
+     "t": "img",
+     "w": 864,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "title": "GrabFood: Deal 1K",
+   "title_en": "",
+   "year": "2026",
+   "cat": "Desain Grafis",
+   "sub": "Banner & Ads",
+   "brand": "Personal",
+   "desc": "Desain konsep banner promo food delivery: pita melengkung berisi menu, talent, dan elemen promo yang dinamis. Bukan materi resmi brand.",
+   "desc_en": "Concept promo banner for food delivery: a curving ribbon of menu items, talent and dynamic promo elements. Not official brand material.",
+   "media": [
+    {
+     "a": "tb_11.jpg",
+     "t": "img",
+     "w": 864,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "title": "Glad2Glow: Tone Up Body Serum",
+   "title_en": "",
+   "year": "2026",
+   "cat": "Desain Grafis",
+   "sub": "Banner & Ads",
+   "brand": "Personal",
+   "desc": "Desain konsep key visual body serum: produk dengan splash, bunga, dan callout benefit. Bukan materi resmi brand.",
+   "desc_en": "Concept key visual for a body serum: product with splash, flowers and benefit callouts. Not official brand material.",
+   "media": [
+    {
+     "a": "tb_12.jpg",
+     "t": "img",
+     "w": 864,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "title": "Brand Guidelines: Bentala Studio",
+   "title_en": "",
+   "year": "",
+   "cat": "Desain Grafis",
+   "sub": "Brand Identity",
+   "brand": "Bentala Project",
+   "desc": "Brand guidelines Bentala Studio 2026: logo, palet warna primer dan sekunder, serta sistem tipografi yang konsisten untuk digital dan cetak.",
+   "desc_en": "Bentala Studio 2026 brand guidelines: logo, primary and secondary colour palette, and a typography system that stays consistent across digital and print.",
+   "media": [
+    {
+     "a": "fr_bentala_2.jpg",
+     "t": "img",
+     "w": 1800,
+     "h": 1013
+    },
+    {
+     "a": "fr_bentala_1.jpg",
+     "t": "img",
+     "w": 1800,
+     "h": 1013
+    },
+    {
+     "a": "fr_bentala_3.jpg",
+     "t": "img",
+     "w": 1800,
+     "h": 1013
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "title": "Logo Komeng Steffy",
+   "title_en": "",
+   "year": "",
+   "cat": "Desain Grafis",
+   "sub": "Brand Identity",
+   "brand": "Personal",
+   "desc": "Logo personal brand dengan konstruksi geometris yang tetap terbaca di ukuran kecil maupun besar.",
+   "desc_en": "Personal brand logo with a geometric construction that stays legible at small and large sizes.",
+   "media": [
+    {
+     "a": "fr_logo_1.jpg",
+     "t": "img",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "title": "Majalah Perdana Kolonian",
+   "title_en": "Kolonian Magazine, First Issue",
+   "year": "",
+   "cat": "Desain Grafis",
+   "sub": "Print",
+   "brand": "Kolonian",
+   "desc": "Layout dan visual majalah edisi perdana Kolonian: cover, halaman isi, dan tipografi editorial.",
+   "desc_en": "Layout and visuals for the first issue of Kolonian magazine: cover, inner spreads and editorial typography.",
+   "media": [
+    {
+     "a": "fr_editorial_1.jpg",
+     "t": "img",
+     "w": 1800,
+     "h": 1117
+    },
+    {
+     "a": "fr_editorial_2.jpg",
+     "t": "img",
+     "w": 1800,
+     "h": 1102
+    },
+    {
+     "a": "fr_editorial_3.jpg",
+     "t": "img",
+     "w": 1800,
+     "h": 1102
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "Eksplorasi Konten Sosial Media",
+   "title_en": "Social Media Content Exploration",
+   "year": "",
+   "cat": "Desain Grafis",
+   "sub": "Social Media",
+   "brand": "Personal",
+   "desc": "Eksperimen konten feed: visual hook yang berani, tipografi ekspresif, dan grid yang tetap kohesif.",
+   "desc_en": "Feed content experiments: bold visual hooks, expressive typography and a grid that stays cohesive.",
+   "media": [
+    {
+     "a": "fr_sosmed_2.jpg",
+     "t": "img",
+     "w": 736,
+     "h": 1104
+    },
+    {
+     "a": "fr_sosmed_3.jpg",
+     "t": "img",
+     "w": 736,
+     "h": 1104
+    },
+    {
+     "a": "fr_sosmed_1.jpg",
+     "t": "img",
+     "w": 1012,
+     "h": 1800
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "title": "Special Edition: Olu Signature Coffee × Komengsteffi",
+   "title_en": "",
+   "year": "",
+   "cat": "Ilustrasi Digital",
+   "sub": "",
+   "brand": "Personal",
+   "desc": "Ilustrasi kemasan edisi spesial kolaborasi kopi: karakter, pola, dan warna yang ramai.",
+   "desc_en": "Special-edition coffee packaging illustration: characters, patterns and bold colour.",
+   "media": [
+    {
+     "a": "fr_ilustrasi_1.jpg",
+     "t": "img",
+     "w": 827,
+     "h": 833
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "title": "Kumpulan Ilustrasi & Sketsa",
+   "title_en": "Illustrations & Sketches",
+   "year": "",
+   "cat": "Ilustrasi Digital",
+   "sub": "",
+   "brand": "Personal",
+   "desc": "Kumpulan ilustrasi digital dan sketsa tangan: potret, karakter, dan eksplorasi gaya.",
+   "desc_en": "A collection of digital illustrations and hand sketches: portraits, characters and style exploration.",
+   "media": [
+    {
+     "a": "fr_ilustrasi_2.jpg",
+     "t": "img",
+     "w": 827,
+     "h": 1443
+    },
+    {
+     "a": "fr_ilustrasi_3.jpg",
+     "t": "img",
+     "w": 827,
+     "h": 1463
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "title": "Foyu",
+   "title_en": "",
+   "year": "2026",
+   "cat": "3D & Motion",
+   "sub": "Motion Graphic",
+   "brand": "Foyu",
+   "desc": "Product motion 3D dengan blueberry melayang dan cairan, dirender di Blender.",
+   "desc_en": "3D product motion with floating blueberries and liquid, rendered in Blender.",
+   "media": [
+    {
+     "a": "foyu.mp4",
+     "t": "video",
+     "p": "foyu_poster.jpg",
+     "w": 720,
+     "h": 1280
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "title": "Glad2Glow",
+   "title_en": "",
+   "year": "2026",
+   "cat": "3D & Motion",
+   "sub": "Motion Graphic",
+   "brand": "Personal",
+   "desc": "Product motion 3D untuk produk skincare: close-up material glossy dengan gerak kamera lambat. Proyek eksplorasi.",
+   "desc_en": "3D product motion for a skincare product: glossy material close-ups with slow camera moves. Exploration project.",
+   "media": [
+    {
+     "a": "glad_to_glow.mp4",
+     "t": "video",
+     "p": "glad_to_glow_poster.jpg",
+     "w": 720,
+     "h": 1280
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "title": "Blocking Breakdown: Keranjang Bersama",
+   "title_en": "",
+   "year": "2026",
+   "cat": "Blocking / Previz",
+   "sub": "",
+   "brand": "Master Bagasi",
+   "desc": "DVC Master Bagasi × Bentala Project. Video dibikin ulang di Blender shot-by-shot sebagai blocking, lalu dibandingkan dengan hasil final (Part 1 & 2).",
+   "desc_en": "DVC for Master Bagasi × Bentala Project. The film was rebuilt shot by shot in Blender as blocking, then compared with the final (Parts 1 & 2).",
+   "media": [
+    {
+     "a": "blocking_breakdown_keranjang_bersama_full.mp4",
+     "t": "video",
+     "p": "blocking_breakdown_keranjang_bersama_full_poster.jpg",
+     "w": 720,
+     "h": 1280
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "title": "Blocking Breakdown: Good Day × Babymonster",
+   "title_en": "",
+   "year": "2026",
+   "cat": "Blocking / Previz",
+   "sub": "",
+   "brand": "Personal",
+   "desc": "Blocking Blender dibandingkan dengan TVC aslinya, termasuk shot POV fisheye. Proyek recreate.",
+   "desc_en": "Blender blocking compared with the original TVC, including a fisheye POV shot. Recreate project.",
+   "media": [
+    {
+     "a": "blocking_breakdown_good_day_babymonster.mp4",
+     "t": "video",
+     "p": "blocking_breakdown_good_day_babymonster_poster.jpg",
+     "w": 720,
+     "h": 1280
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "title": "Blocking Breakdown: Wardah Serum",
+   "title_en": "",
+   "year": "2026",
+   "cat": "Blocking / Previz",
+   "sub": "",
+   "brand": "Personal",
+   "desc": "Blocking 3D 16 detik, 12 shot, untuk recreate TVC Wardah Radiant Resurfacing & Lift Regenerating Serum.",
+   "desc_en": "16-second, 12-shot 3D blocking for a recreate of the Wardah Radiant Resurfacing & Lift Regenerating Serum TVC.",
+   "media": [
+    {
+     "a": "Wardah16s_Blocking_Breakdown_v5_9x16_0001-0485.mp4",
+     "t": "video",
+     "p": "Wardah16s_Blocking_Breakdown_v5_9x16_0001-0485_poster.jpg",
+     "w": 720,
+     "h": 1280
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "title": "Blender Blockout vs Final: Paris",
+   "title_en": "",
+   "year": "2026",
+   "cat": "Blocking / Previz",
+   "sub": "",
+   "brand": "Personal",
+   "desc": "Blockout 3D Menara Eiffel di Blender dipakai sebagai referensi kamera dan komposisi, lalu dibandingkan dengan hasil final.",
+   "desc_en": "A 3D blockout of the Eiffel Tower in Blender, used as camera and composition reference and compared with the final result.",
+   "media": [
+    {
+     "a": "project_1.mp4",
+     "t": "video",
+     "p": "project_1_poster.jpg",
+     "w": 720,
+     "h": 1280
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "title": "TVC Paris",
+   "title_en": "",
+   "year": "2026",
+   "cat": "AI Commercial",
+   "sub": "",
+   "brand": "Personal",
+   "desc": "Iklan berbasis AI dengan setting Paris saat golden hour, dibangun dari blockout 3D.",
+   "desc_en": "AI-driven commercial set in Paris at golden hour, built from a 3D blockout.",
+   "media": [
+    {
+     "a": "TVC_Paris.mp4",
+     "t": "video",
+     "p": "TVC_Paris_poster.jpg",
+     "w": 1280,
+     "h": 720
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "title": "Recreate Iklan Wardah Serum",
+   "title_en": "Wardah Serum Commercial Recreate",
+   "year": "2026",
+   "cat": "AI Commercial",
+   "sub": "",
+   "brand": "Personal",
+   "desc": "Recreate TVC Wardah dari bedah shot, blocking 3D, sampai hasil generate AI dengan teks dan musik. Proyek eksplorasi, bukan iklan resmi.",
+   "desc_en": "A recreate of the Wardah TVC: shot breakdown, 3D blocking, then AI generation with supers and music. Exploration project, not an official ad.",
+   "media": [
+    {
+     "a": "Wardah_Recreate_Final_Teks_Musik_v2.mp4",
+     "t": "video",
+     "p": "Wardah_Recreate_Final_Teks_Musik_v2_poster.jpg",
+     "w": 1280,
+     "h": 720
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "title": "Rindu Ibu",
+   "title_en": "",
+   "year": "2026",
+   "cat": "AI Commercial",
+   "sub": "",
+   "brand": "Personal",
+   "desc": "Iklan berbasis AI: talent berlari di kebun pisang saat pagi.",
+   "desc_en": "AI-driven commercial: the talent runs through a banana field in the morning.",
+   "media": [
+    {
+     "a": "0929.mp4",
+     "t": "video",
+     "p": "0929_poster.jpg",
+     "w": 1280,
+     "h": 720
+    }
+   ]
+  },
+  {
+   "id": "s22",
+   "title": "Tango Wafer",
+   "title_en": "",
+   "year": "2026",
+   "cat": "AI Commercial",
+   "sub": "",
+   "brand": "Personal",
+   "desc": "Iklan 9:16 berbasis AI untuk wafer Tango Vanilla Delight. Proyek eksplorasi.",
+   "desc_en": "9:16 AI-driven ad for Tango Vanilla Delight wafers. Exploration project.",
+   "media": [
+    {
+     "a": "tango.mp4",
+     "t": "video",
+     "p": "tango_poster.jpg",
+     "w": 720,
+     "h": 1280
+    }
+   ]
+  },
+  {
+   "id": "s23",
+   "title": "Vlog Perjalanan Bisnis Master Bagasi",
+   "title_en": "Master Bagasi Business Trip Vlogs",
+   "year": "",
+   "cat": "Video Editing",
+   "sub": "",
+   "brand": "Master Bagasi",
+   "desc": "Videografer dan editor vlog perjalanan bisnis ke luar negeri untuk branding internasional Master Bagasi di YouTube.",
+   "desc_en": "Videographer and editor of overseas business-trip vlogs for Master Bagasi's international branding on YouTube.",
+   "media": [
+    {
+     "a": "fr_video_1.jpg",
+     "t": "img",
+     "w": 1800,
+     "h": 1117
+    },
+    {
+     "a": "fr_video_2.jpg",
+     "t": "img",
+     "w": 1800,
+     "h": 1117
+    },
+    {
+     "a": "fr_video_3.jpg",
+     "t": "img",
+     "w": 1800,
+     "h": 1117
+    }
+   ]
+  },
+  {
+   "id": "fk_antaramimpi",
+   "title": "Antara Mimpi dan Ibu: Bolehkah Aku Pergi? (Ep. 1)",
+   "title_en": "Between Dreams and Mother: May I Go? (Ep. 1)",
+   "year": "",
+   "cat": "Video Editing",
+   "sub": "Mini Series",
+   "brand": "Master Bagasi",
+   "desc": "Episode pertama mini series TVC Master Bagasi tentang anak yang ingin merantau dan ibunya. Dikerjakan oleh Faizal Kusuma, partner video kami.",
+   "desc_en": "First episode of a Master Bagasi TVC mini series about a child who wants to move abroad and their mother. Produced by Faizal Kusuma, our video partner.",
+   "link": "https://www.youtube.com/watch?v=aXu_tLIU6so",
+   "media": []
+  },
+  {
+   "id": "fk_keranjang",
+   "title": "Keranjang Bersama: Cara Hemat Belanja Produk Indonesia di Luar Negeri",
+   "title_en": "Shared Basket: Saving on Indonesian Products Abroad",
+   "year": "",
+   "cat": "Video Editing",
+   "sub": "Digital Video Commercial",
+   "brand": "Master Bagasi",
+   "desc": "Digital video commercial yang menjelaskan fitur Keranjang Bersama Master Bagasi untuk diaspora. Dikerjakan oleh Faizal Kusuma, partner video kami.",
+   "desc_en": "A digital video commercial explaining Master Bagasi's Shared Basket feature for the diaspora. Produced by Faizal Kusuma, our video partner.",
+   "link": "https://www.youtube.com/watch?v=F_TpPaLrR8s",
+   "media": []
+  },
+  {
+   "id": "fk_makananindo",
+   "title": "Cara Mudah Dapet Makanan Indonesia Saat di Luar Negeri",
+   "title_en": "An Easy Way to Get Indonesian Food Abroad",
+   "year": "",
+   "cat": "Video Editing",
+   "sub": "Digital Video Commercial",
+   "brand": "Master Bagasi",
+   "desc": "DVC kampanye #indonesianggakpernahjauh tentang kemudahan mendapatkan produk Indonesia di luar negeri. Dikerjakan oleh Faizal Kusuma, partner video kami.",
+   "desc_en": "A DVC for the #indonesianggakpernahjauh campaign about getting Indonesian products abroad. Produced by Faizal Kusuma, our video partner.",
+   "link": "https://www.youtube.com/watch?v=Br0FgN7rp_o",
+   "media": []
+  },
+  {
+   "id": "fk_kemerdekaan",
+   "title": "Rayakan Kemerdekaan, di Mana pun Berada",
+   "title_en": "Celebrate Independence, Wherever You Are",
+   "year": "",
+   "cat": "Video Editing",
+   "sub": "Digital Video Commercial",
+   "brand": "Master Bagasi",
+   "desc": "DVC Hari Kemerdekaan untuk diaspora Indonesia, bagian dari kampanye #indonesianggakpernahjauh. Dikerjakan oleh Faizal Kusuma, partner video kami.",
+   "desc_en": "An Independence Day DVC for the Indonesian diaspora, part of the #indonesianggakpernahjauh campaign. Produced by Faizal Kusuma, our video partner.",
+   "link": "https://www.youtube.com/watch?v=t_aW9gZzItw",
+   "media": []
+  },
+  {
+   "id": "fk_kangen",
+   "title": "Kangen Indonesia? Master Bagasi Solusinya",
+   "title_en": "Missing Indonesia? Master Bagasi Has You Covered",
+   "year": "",
+   "cat": "Video Editing",
+   "sub": "Digital Video Commercial",
+   "brand": "Master Bagasi",
+   "desc": "DVC kampanye #indonesianggakpernahjauh untuk diaspora yang kangen produk Indonesia. Dikerjakan oleh Faizal Kusuma, partner video kami.",
+   "desc_en": "A #indonesianggakpernahjauh campaign DVC for diaspora who miss Indonesian products. Produced by Faizal Kusuma, our video partner.",
+   "link": "https://www.youtube.com/watch?v=nYheiWPbSSk",
+   "media": []
+  },
+  {
+   "id": "fk_paris",
+   "title": "Makan-Makan Paris: Restoran Indonesia di Jantung Kota Paris",
+   "title_en": "Makan-Makan Paris: An Indonesian Restaurant in the Heart of Paris",
+   "year": "",
+   "cat": "Video Editing",
+   "sub": "Vlog",
+   "brand": "Master Bagasi",
+   "desc": "Vlog dokumenter tentang kisah di balik salah satu restoran Indonesia di Paris. Dikerjakan oleh Faizal Kusuma, partner video kami.",
+   "desc_en": "A documentary vlog on the story behind an Indonesian restaurant in Paris. Produced by Faizal Kusuma, our video partner.",
+   "link": "https://www.youtube.com/watch?v=AWmVZuk3sSs",
+   "media": []
+  },
+  {
+   "id": "fk_parfum",
+   "title": "Toko Parfum Terunik di Paris",
+   "title_en": "The Most Unique Perfume Shop in Paris",
+   "year": "",
+   "cat": "Video Editing",
+   "sub": "Vlog",
+   "brand": "Master Bagasi",
+   "desc": "Vlog perjalanan ke toko parfum unik di Paris, dari parfum berlapis emas sampai aroma koran. Dikerjakan oleh Faizal Kusuma, partner video kami.",
+   "desc_en": "A travel vlog to a unique Paris perfume shop, from gold-coated scents to newspaper notes. Produced by Faizal Kusuma, our video partner.",
+   "link": "https://www.youtube.com/watch?v=77grn7e2bYE",
+   "media": []
+  },
+  {
+   "id": "fk_akihabara",
+   "title": "Thrifting di Akihabara, Jepang",
+   "title_en": "Thrifting in Akihabara, Japan",
+   "year": "",
+   "cat": "Video Editing",
+   "sub": "Vlog",
+   "brand": "Master Bagasi",
+   "desc": "Vlog #mbvlog berburu barang bekas di Akihabara, Jepang. Dikerjakan oleh Faizal Kusuma, partner video kami.",
+   "desc_en": "A #mbvlog episode hunting second-hand finds in Akihabara, Japan. Produced by Faizal Kusuma, our video partner.",
+   "link": "https://www.youtube.com/watch?v=E1uPxngzaAQ",
+   "media": []
+  },
+  {
+   "id": "fk_fleamarket",
+   "title": "Tokyo Flea Market: Pusat Thrifting Jepang",
+   "title_en": "Tokyo Flea Market: Japan's Thrifting Hub",
+   "year": "",
+   "cat": "Video Editing",
+   "sub": "Vlog",
+   "brand": "Master Bagasi",
+   "desc": "Vlog menjelajahi flea market murah di Tokyo. Dikerjakan oleh Faizal Kusuma, partner video kami.",
+   "desc_en": "A vlog exploring an affordable flea market in Tokyo. Produced by Faizal Kusuma, our video partner.",
+   "link": "https://www.youtube.com/watch?v=wU5AlViSDk0",
+   "media": []
+  },
+  {
+   "id": "fk_devirizal",
+   "title": "Kisah Sukses Devi Rizal: Dari Finlandia hingga CEO",
+   "title_en": "Devi Rizal: From Studying in Finland to CEO",
+   "year": "",
+   "cat": "Video Editing",
+   "sub": "Podcast",
+   "brand": "Master Bagasi",
+   "desc": "Podcast bersama Devi Rizal, CEO PT Sinergi Finlandia Indonesia. Dikerjakan oleh Faizal Kusuma, partner video kami.",
+   "desc_en": "A podcast with Devi Rizal, CEO of PT Sinergi Finlandia Indonesia. Produced by Faizal Kusuma, our video partner.",
+   "link": "https://www.youtube.com/watch?v=1CoIwjNIGao",
+   "media": []
+  },
+  {
+   "id": "fk_kayleather",
+   "title": "Kay Leather: Dari Sleman ke Dunia",
+   "title_en": "Kay Leather: From Sleman to the World",
+   "year": "",
+   "cat": "Video Editing",
+   "sub": "Dokumenter",
+   "brand": "Master Bagasi",
+   "desc": "Video dokumenter UMKM produk kulit asal Sleman yang menembus pasar global. Dikerjakan oleh Faizal Kusuma, partner video kami.",
+   "desc_en": "A documentary on a leather-goods SME from Sleman reaching global markets. Produced by Faizal Kusuma, our video partner.",
+   "link": "https://www.youtube.com/watch?v=WMNc4_jLYaM",
+   "media": []
+  },
+  {
+   "id": "fk_maipeh",
+   "title": "Kentang Mustofa Maipeh Food: Modal Rp134 Ribu sampai Luar Negeri",
+   "title_en": "Maipeh Food: From Rp134K Capital to Overseas Markets",
+   "year": "",
+   "cat": "Video Editing",
+   "sub": "Dokumenter",
+   "brand": "Master Bagasi",
+   "desc": "Video dokumenter UMKM kentang mustofa yang berhasil masuk minimarket dan pasar luar negeri. Dikerjakan oleh Faizal Kusuma, partner video kami.",
+   "desc_en": "A documentary on a crispy-potato SME that made it into minimarkets and overseas markets. Produced by Faizal Kusuma, our video partner.",
+   "link": "https://www.youtube.com/watch?v=aLrv2-wiB_s",
+   "media": []
+  },
+  {
+   "id": "fk_pecel",
+   "title": "Bumbu Pecel Bu Broto",
+   "title_en": "Bu Broto Pecel Seasoning",
+   "year": "",
+   "cat": "Video Editing",
+   "sub": "Konten Sosial Media",
+   "brand": "Master Bagasi",
+   "desc": "Konten video produk untuk Instagram Master Bagasi. Dikerjakan oleh Faizal Kusuma, partner video kami.",
+   "desc_en": "Product video content for Master Bagasi's Instagram. Produced by Faizal Kusuma, our video partner.",
+   "link": "https://www.instagram.com/p/DZWli_JxrB_/",
+   "media": []
+  },
+  {
+   "id": "fk_pakhamzah",
+   "title": "Kata Pak Hamzah: Warung Nanda (Ep. 9)",
+   "title_en": "Kata Pak Hamzah: Warung Nanda (Ep. 9)",
+   "year": "",
+   "cat": "Video Editing",
+   "sub": "Konten Sosial Media",
+   "brand": "Master Bagasi",
+   "desc": "Episode 9 seri konten komedi \"Kata Pak Hamzah\" di Instagram Master Bagasi. Dikerjakan oleh Faizal Kusuma, partner video kami.",
+   "desc_en": "Episode 9 of the \"Kata Pak Hamzah\" comedy series on Master Bagasi's Instagram. Produced by Faizal Kusuma, our video partner.",
+   "link": "https://www.instagram.com/reel/DQy6K2yCQt3/",
+   "media": []
+  },
+  {
+   "id": "fk_geomed",
+   "title": "Company Profile: PT Geomed Indonesia",
+   "title_en": "Company Profile: PT Geomed Indonesia",
+   "year": "",
+   "cat": "Video Editing",
+   "sub": "Company Profile",
+   "brand": "PT Geomed Indonesia",
+   "desc": "Video company profile proses manufaktur PT Geomed Indonesia. Dikerjakan oleh Faizal Kusuma, partner video kami.",
+   "desc_en": "A company profile video on PT Geomed Indonesia's manufacturing. Produced by Faizal Kusuma, our video partner.",
+   "link": "https://www.youtube.com/watch?v=Nph7xBolklg",
+   "media": []
+  },
+  {
+   "id": "fk_mooview",
+   "title": "Mooview: Ngobrolin Sinners",
+   "title_en": "Mooview: Talking About Sinners",
+   "year": "",
+   "cat": "Video Editing",
+   "sub": "YouTube Content",
+   "brand": "The LazyMedia",
+   "desc": "Konten YouTube ulasan film untuk channel Mooview. Dikerjakan oleh Faizal Kusuma, partner video kami.",
+   "desc_en": "A film review YouTube episode for the Mooview channel. Produced by Faizal Kusuma, our video partner.",
+   "link": "https://www.youtube.com/watch?v=kAvuYY9Od74",
+   "media": []
+  },
+  {
+   "id": "fk_lazygadgets",
+   "title": "The Lazy Gadgets Weekly News",
+   "title_en": "The Lazy Gadgets Weekly News",
+   "year": "",
+   "cat": "Video Editing",
+   "sub": "YouTube Content",
+   "brand": "The LazyMedia",
+   "desc": "Konten berita gadget mingguan untuk channel The Lazy Gadgets. Dikerjakan oleh Faizal Kusuma, partner video kami.",
+   "desc_en": "Weekly gadget news content for The Lazy Gadgets channel. Produced by Faizal Kusuma, our video partner.",
+   "link": "https://www.youtube.com/watch?v=m11mABEz_wU",
+   "media": []
+  },
+  {
+   "id": "fk_nexa9ball",
+   "title": "After Movie: Nexa Corporate Break 9 Ball Tournament",
+   "title_en": "After Movie: Nexa Corporate Break 9 Ball Tournament",
+   "year": "",
+   "cat": "Video Editing",
+   "sub": "After Movie",
+   "brand": "Nexa.net",
+   "desc": "Official after movie turnamen biliar Nexa Corporate Break. Dikerjakan oleh Faizal Kusuma, partner video kami.",
+   "desc_en": "Official after movie of the Nexa Corporate Break billiards tournament. Produced by Faizal Kusuma, our video partner.",
+   "link": "https://www.instagram.com/p/C7iaSZcPD9M/",
+   "media": []
+  },
+  {
+   "id": "fk_nexanatal",
+   "title": "Nexa: Selamat Hari Natal",
+   "title_en": "Nexa: Merry Christmas",
+   "year": "",
+   "cat": "Video Editing",
+   "sub": "Konten Sosial Media",
+   "brand": "Nexa.net",
+   "desc": "Konten video ucapan Natal untuk Instagram Nexa. Dikerjakan oleh Faizal Kusuma, partner video kami.",
+   "desc_en": "Christmas greeting video content for Nexa's Instagram. Produced by Faizal Kusuma, our video partner.",
+   "link": "https://www.instagram.com/p/DD_YCALPqWI/",
+   "media": []
+  },
+  {
+   "id": "fk_nexamurah",
+   "title": "Nexa: Internet \"Katanya Murah\"",
+   "title_en": "Nexa: \"Supposedly Cheap\" Internet",
+   "year": "",
+   "cat": "Video Editing",
+   "sub": "Konten Sosial Media",
+   "brand": "Nexa.net",
+   "desc": "Konten komedi promosi internet kantor Nexa. Dikerjakan oleh Faizal Kusuma, partner video kami.",
+   "desc_en": "Comedic promo content for Nexa's office internet. Produced by Faizal Kusuma, our video partner.",
+   "link": "https://www.instagram.com/p/DCGXxHyvokl/",
+   "media": []
+  },
+  {
+   "id": "fk_nexamati",
+   "title": "Nexa: Internet Mati Pas Kantor Hectic",
+   "title_en": "Nexa: Internet Down at the Busiest Time",
+   "year": "",
+   "cat": "Video Editing",
+   "sub": "Konten Sosial Media",
+   "brand": "Nexa.net",
+   "desc": "Konten skit promosi internet kantor Nexa. Dikerjakan oleh Faizal Kusuma, partner video kami.",
+   "desc_en": "A promo skit for Nexa's office internet. Produced by Faizal Kusuma, our video partner.",
+   "link": "https://www.instagram.com/p/DFSYJNkPGo_/",
+   "media": []
+  },
+  {
+   "id": "fk_nexafit",
+   "title": "Nexa Fit N Fun",
+   "title_en": "Nexa Fit N Fun",
+   "year": "",
+   "cat": "Video Editing",
+   "sub": "Event",
+   "brand": "Nexa.net",
+   "desc": "Video liputan event Nexa Fit N Fun di Semarang. Dikerjakan oleh Faizal Kusuma, partner video kami.",
+   "desc_en": "Event coverage video of Nexa Fit N Fun in Semarang. Produced by Faizal Kusuma, our video partner.",
+   "link": "https://www.instagram.com/p/DEwDpiwPOT4/",
+   "media": []
+  },
+  {
+   "id": "fk_nexaai",
+   "title": "Nexa: Bikin Avatar Animasi Pakai AI",
+   "title_en": "Nexa: Making Animated Avatars with AI",
+   "year": "",
+   "cat": "Video Editing",
+   "sub": "AI Content",
+   "brand": "Nexa.net",
+   "desc": "Konten edukasi AI untuk membuat avatar animasi. Dikerjakan oleh Faizal Kusuma, partner video kami.",
+   "desc_en": "Educational AI content on making animated avatars. Produced by Faizal Kusuma, our video partner.",
+   "link": "https://www.instagram.com/p/DD8ta45PaqQ/",
+   "media": []
+  },
+  {
+   "id": "fk_nexatalk",
+   "title": "Nexa: Fitur Baru untuk Content Creator",
+   "title_en": "Nexa: A New Feature for Content Creators",
+   "year": "",
+   "cat": "Video Editing",
+   "sub": "Talking Head",
+   "brand": "Nexa.net",
+   "desc": "Konten talking head tentang fitur baru Instagram untuk content creator. Dikerjakan oleh Faizal Kusuma, partner video kami.",
+   "desc_en": "Talking-head content on a new Instagram feature for creators. Produced by Faizal Kusuma, our video partner.",
+   "link": "https://www.instagram.com/p/DEkGi7OP6MU/",
+   "media": []
+  },
+  {
+   "id": "fk_nexasalju",
+   "title": "Nexa x KOL: Main Salju di Semarang",
+   "title_en": "Nexa x KOL: Snow Fun in Semarang",
+   "year": "",
+   "cat": "Video Editing",
+   "sub": "KOL",
+   "brand": "Nexa.net",
+   "desc": "Konten KOL liburan di Dusun Salju Semarang. Dikerjakan oleh Faizal Kusuma, partner video kami.",
+   "desc_en": "KOL content at Dusun Salju, Semarang. Produced by Faizal Kusuma, our video partner.",
+   "link": "https://www.instagram.com/p/DBdegZxv3wb/",
+   "media": []
+  },
+  {
+   "id": "fk_nexachill",
+   "title": "Nexa Chill n Joy: Staycation",
+   "title_en": "Nexa Chill n Joy: Staycation",
+   "year": "",
+   "cat": "Video Editing",
+   "sub": "Entertainment",
+   "brand": "Nexa.net",
+   "desc": "Konten rekomendasi staycation bersama KOL. Dikerjakan oleh Faizal Kusuma, partner video kami.",
+   "desc_en": "Staycation recommendation content with a KOL. Produced by Faizal Kusuma, our video partner.",
+   "link": "https://www.instagram.com/p/C3zxZeXv-8D/",
+   "media": []
+  },
+  {
+   "id": "fk_lanyah1",
+   "title": "Lanyah Films: Official Selection Minikino 2024",
+   "title_en": "Lanyah Films: Official Selection, Minikino 2024",
+   "year": "",
+   "cat": "Video Editing",
+   "sub": "Film Pendek",
+   "brand": "Lanyah Films",
+   "desc": "Pengumuman film pendek Lanyah Films yang terpilih di Minikino Film Week 2024. Dikerjakan oleh Faizal Kusuma, partner video kami.",
+   "desc_en": "Announcement of a Lanyah Films short selected for Minikino Film Week 2024. Produced by Faizal Kusuma, our video partner.",
+   "link": "https://www.instagram.com/reel/C5k3kSMyMRt/",
+   "media": []
+  },
+  {
+   "id": "fk_lanyah2",
+   "title": "We Need More Fans in Summer",
+   "title_en": "We Need More Fans in Summer",
+   "year": "",
+   "cat": "Video Editing",
+   "sub": "Film Pendek",
+   "brand": "Lanyah Films",
+   "desc": "Film pendek tentang kucing kesepian dan anjing tetangga di kamar losmen. Dikerjakan oleh Faizal Kusuma, partner video kami.",
+   "desc_en": "A short film about a lonely cat and the neighbour's dog in a guesthouse room. Produced by Faizal Kusuma, our video partner.",
+   "link": "https://www.instagram.com/reel/Cv7izUSu9zT/",
+   "media": []
+  },
+  {
+   "id": "fk_lanyah3",
+   "title": "Lanyah Films: Hesti",
+   "title_en": "Lanyah Films: Hesti",
+   "year": "",
+   "cat": "Video Editing",
+   "sub": "Film Pendek",
+   "brand": "Lanyah Films",
+   "desc": "Film pendek tentang Hesti, ibu rumah tangga yang kesepian merawat anaknya sendirian. Dikerjakan oleh Faizal Kusuma, partner video kami.",
+   "desc_en": "A short film about Hesti, a lonely housewife raising her daughter alone. Produced by Faizal Kusuma, our video partner.",
+   "link": "https://www.instagram.com/reel/DBTXFR4yzNe/",
+   "media": []
+  }
+ ],
+ "travelLead": "",
+ "tools": [
+  {
+   "g": "Desain Grafis",
+   "g_en": "Graphic Design",
+   "items": [
+    {
+     "n": "Adobe Photoshop",
+     "a": "tool_photoshop.png"
+    },
+    {
+     "n": "Adobe Illustrator",
+     "a": "tool_illustrator.png"
+    },
+    {
+     "n": "CorelDRAW",
+     "a": "tool_corel.png"
+    },
+    {
+     "n": "Affinity",
+     "a": "tool_affinity.png"
+    },
+    {
+     "n": "Canva",
+     "a": "tool_canva.png"
+    }
+   ]
+  },
+  {
+   "g": "3D & Motion",
+   "g_en": "3D & Motion",
+   "items": [
+    {
+     "n": "Blender",
+     "a": "tool_blender.png"
+    },
+    {
+     "n": "Adobe After Effects",
+     "a": "tool_ae.png"
+    }
+   ]
+  },
+  {
+   "g": "Video",
+   "g_en": "Video",
+   "items": [
+    {
+     "n": "Adobe Premiere Pro",
+     "a": "tool_pr.png"
+    },
+    {
+     "n": "CapCut",
+     "a": "tool_capcut3.png"
+    }
+   ]
+  },
+  {
+   "g": "Ilustrasi Digital",
+   "g_en": "Digital Illustration",
+   "items": [
+    {
+     "n": "Procreate",
+     "a": "tool_procreate.png"
+    },
+    {
+     "n": "Sketchbook",
+     "a": "tool_sketchbook.png"
+    }
+   ]
+  }
+ ],
+ "logos": [
+  {
+   "name": "Master Bagasi",
+   "a": "logo_mb.png",
+   "wide": true
+  },
+  {
+   "name": "Bebekaromi",
+   "a": "logo_bebekaromi.png"
+  },
+  {
+   "name": "Kolonian",
+   "a": "logo_kolonian2.png"
+  },
+  {
+   "name": "Cititex Kedoya",
+   "a": "logo_cititex2.png",
+   "wide": true
+  },
+  {
+   "name": "OK Print",
+   "a": "logo_okprint_w.png",
+   "wide": true
+  },
+  {
+   "name": "Galaxy Adventure",
+   "a": "logo_galaxy_w.png"
+  },
+  {
+   "name": "Bentala Project",
+   "a": "logo_bentala.png",
+   "wide": true
+  },
+  {
+   "name": "Pranala ",
+   "a": "mw364pev_pranala2026-logo-vector-v2.svg"
+  },
+  {
+   "name": "Avian",
+   "a": "mw366d9z_avian-brands-logo.svg"
+  },
+  {
+   "name": "PT. Sukses Warna Persada",
+   "a": "mw367auq_logo-pt.png",
+   "wide": false
+  },
+  {
+   "name": "Barang Pulang",
+   "a": "mwenxjrb_story-cara-belanja-di-master-bagasi-2.png",
+   "wide": true
+  }
+ ],
+ "travel": [
+  {
+   "country": "Jepang",
+   "country_en": "Japan",
+   "city": "Tokyo · Osaka",
+   "year": "",
+   "note": "",
+   "photos": [
+    "j_01_Jepang_IMG_0059.jpg",
+    "j_01_Jepang_IMG_0160.jpg",
+    "j_01_Jepang_IMG_2636.jpg"
+   ]
+  },
+  {
+   "country": "Jerman",
+   "country_en": "Germany",
+   "city": "Düsseldorf",
+   "year": "",
+   "note": "",
+   "photos": [
+    "j_02_Jerman_IMG_5326.jpg",
+    "j_02_Jerman_IMG_8960.jpg"
+   ]
+  },
+  {
+   "country": "Belanda",
+   "country_en": "Netherlands",
+   "city": "Amsterdam · Venlo",
+   "year": "",
+   "note": "",
+   "photos": [
+    "j_03_Belanda_IMG_6278.jpg",
+    "j_03_Belanda_IMG_5616.jpg"
+   ]
+  },
+  {
+   "country": "Prancis",
+   "country_en": "France",
+   "city": "Paris",
+   "year": "",
+   "note": "",
+   "photos": [
+    "j_04_Prancis_Paris_IMG_7089.jpg",
+    "j_04_Prancis_Paris_IMG_7724_2.jpg"
+   ]
+  },
+  {
+   "country": "Qatar",
+   "country_en": "Qatar",
+   "city": "Doha",
+   "year": "",
+   "note": "",
+   "photos": [
+    "j_05_Qatar_IMG_4659.jpg"
+   ]
+  },
+  {
+   "country": "Turki",
+   "country_en": "Türkiye",
+   "city": "Istanbul",
+   "year": "",
+   "note": "",
+   "photos": [
+    "j_06_Turki_IMG_2983.jpg",
+    "j_06_Turki_IMG_2944.jpg"
+   ]
+  }
+ ]
+}
