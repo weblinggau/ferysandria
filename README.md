@@ -23,3 +23,8 @@ pemuatan `data.json`.
 Admin membutuhkan token GitHub dengan izin `Contents: Read and write` untuk
 menyimpan perubahan dan mengunggah media ke repositori. Tanpa token tersebut,
 halaman admin tidak dapat memublikasikan perubahan.
+
+Setelah masuk admin, gunakan **Kelola konten** untuk mengatur tampil/sembunyi
+segmen dan item, mengubah judul, serta menambah, mengedit, atau menghapus karya,
+perjalanan, layanan, tools, dan logo. Perubahan baru tampil di situs setelah
+memilih **Simpan & publish**.

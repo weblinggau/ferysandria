@@ -1900,15 +1900,23 @@
           else if (!/^id|^ms/i.test(navigator.language || "")) LANG = "en";
         } catch (e) {}
         document.documentElement.lang = LANG;
-        const t = (k) => T[LANG][k] || T.id[k] || k;
+        const t = (k) => {
+          const custom = S.headings && S.headings[k];
+          return (
+            (custom && (custom[LANG] || custom.id)) ||
+            T[LANG][k] ||
+            T.id[k] ||
+            k
+          );
+        };
         const L = (o, f) =>
           LANG === "en" && o[f + "_en"] ? o[f + "_en"] : o[f] || "";
         const catName = (k) => {
-          const c = CATS.find((c) => c.k === k);
+          const c = services().find((c) => c.k === k);
           return c ? (LANG === "en" ? c.en : c.k) : k;
         };
         const subName = (k, s) => {
-          const c = CATS.find((c) => c.k === k);
+          const c = services().find((c) => c.k === k);
           const p = c && c.subs.find((x) => x[0] === s);
           return p ? (LANG === "en" ? p[1] : p[0]) : s;
         };
@@ -2027,16 +2035,29 @@
         function filtered() {
           return S.works.filter(
             (w) =>
+              itemOn(w) &&
               (F.cat === "all" || w.cat === F.cat) &&
               (F.sub === "all" || w.sub === F.sub),
           );
         }
         function cnt(fn) {
-          return S.works.filter(fn).length;
+          return S.works.filter((item) => itemOn(item) && fn(item)).length;
         }
-
+        function sectionOn(key) {
+          return !S.visibility || S.visibility[key] !== false;
+        }
+        function contactOn(key) {
+          return !S.contactVisibility || S.contactVisibility[key] !== false;
+        }
+        function itemOn(item) {
+          return !item || item.hidden !== true;
+        }
+        function services() {
+          return S.services || CATS;
+        }
         function marquee() {
-          const lg = S.logos || [];
+          if (!sectionOn("brands")) return "";
+          const lg = (S.logos || []).filter(itemOn);
           if (!lg.length) return "";
           const one = lg
             .map(
@@ -2051,44 +2072,66 @@
         }
         function render() {
           const P = S.profile,
-            n = S.works.length,
+            n = S.works.filter(itemOn).length,
             own = C.owner,
-            TR = S.travel || [];
-          const cats = CATS.filter((c) => cnt((w) => w.cat === c.k));
+            TR = (S.travel || []).filter(itemOn),
+            LOGOS = (S.logos || []).filter(itemOn);
           let h = "";
           h += `<header class="nav"><div class="wrap"><a class="logo" href="#top">RENALDI<span style="color:var(--fg)">.</span></a>
- <nav><a href="#karya">${t("works")}</a><a href="#tentang">${t("about")}</a><a href="#kontak">${t("contact")}</a></nav>
+ <nav>${sectionOn("works") ? `<a href="#karya">${t("works")}</a>` : ""}${sectionOn("about") ? `<a href="#tentang">${t("about")}</a>` : ""}${sectionOn("contact") ? `<a href="#kontak">${t("contact")}</a>` : ""}</nav>
  <div class="right"><div class="lang" role="group" aria-label="Language"><button class="${LANG === "id" ? "on" : ""}" data-a="lang" data-v="id">ID</button><button class="${LANG === "en" ? "on" : ""}" data-a="lang" data-v="en">EN</button></div>
- <a class="btn btn-w wa-round" href="${waLink()}" target="_blank" rel="noopener" aria-label="WhatsApp">${IC.wa}</a></div></div></header>`;
+ ${contactOn("whatsapp") ? `<a class="btn btn-w wa-round" href="${waLink()}" target="_blank" rel="noopener" aria-label="WhatsApp">${IC.wa}</a>` : ""}</div></div></header>`;
           h += `<main id="top"><div class="wrap">`;
           if (own)
             h += `<div class="ownbar"><button class="btn btn-o btn-s" data-a="ghout">Logout</button><span class="lab">${t("owner")}</span><button class="btn btn-a btn-s" data-a="add">${t("add")}</button><button class="btn btn-o btn-s" data-a="profile">${t("editProfile")}</button><button class="btn btn-o btn-s" data-a="logos">${t("logos")}</button><span class="msg">${t("ownerNote")}</span></div>`;
           const RL = P.reel;
-          const ROLE = `<div class="role"><p>${esc(L(P, "title"))}</p><a class="btn btn-w" href="${waLink()}" target="_blank" rel="noopener">${IC.wa} ${t("chat")}</a></div>`;
-          h += `<section class="hero${RL ? " hasreel" : ""}"><div><h1 class="H">${esc(P.first)}<br>${esc(P.last)}<span class="dot">.</span></h1>${RL ? "" : ROLE}</div>${RL ? ROLE : ""}
+          const ROLE = `<div class="role"><p>${esc(L(P, "title"))}</p>${contactOn("whatsapp") ? `<a class="btn btn-w" href="${waLink()}" target="_blank" rel="noopener">${IC.wa} ${t("chat")}</a>` : ""}</div>`;
+          if (sectionOn("hero"))
+            h += `<section class="hero${RL ? " hasreel" : ""}"><div><h1 class="H">${esc(P.first)}<br>${esc(P.last)}<span class="dot">.</span></h1>${RL ? "" : ROLE}</div>${RL ? ROLE : ""}
  <div class="photo">${P.photo ? `<img src="${U(P.photo)}" alt="${esc(P.name)}">` : `<div class="ph">RS</div>`}${own ? `<button class="btn btn-w btn-s own" data-a="photo">${P.photo ? t("photoChange") : t("photoAdd")}</button>` : ""}</div>${RL ? `<div class="reel"><video src="${U(RL.a)}" poster="${U(RL.p)}" autoplay muted loop playsinline preload="metadata"></video><button class="snd" data-a="snd" aria-label="Sound">${IC.snd0}</button><span class="rtag">Showreel ${new Date().getFullYear()}</span></div>` : ""}</section>
- <div class="stats"><div><b data-to="${n}">0</b><span>${t("statWorks")}</span></div><div><b data-to="${(S.logos || []).length}">0</b><span>${t("statBrands")}</span></div><div><b data-to="${TR.length}">0</b><span>${t("statCountries")}</span></div></div>`;
+ <div class="stats">${sectionOn("works") ? `<div><b data-to="${n}">0</b><span>${t("statWorks")}</span></div>` : ""}${sectionOn("brands") ? `<div><b data-to="${LOGOS.length}">0</b><span>${t("statBrands")}</span></div>` : ""}${sectionOn("travel") ? `<div><b data-to="${TR.length}">0</b><span>${t("statCountries")}</span></div>` : ""}</div>`;
           h += `</div>${marquee()}<div class="wrap">`;
-          h += `<section class="sec" id="tentang"><h2 class="H">${t("aboutH")}<span class="dot">.</span></h2><div class="about"><div class="lab">${esc(P.name)} — ${esc(L(P, "title"))}</div><div><p>${esc(L(P, "about"))}</p>
- <div class="acts"><button class="btn btn-a" data-a="pdf">${IC.dl} ${t("pdf")}</button><a class="btn btn-o" href="${waLink()}" target="_blank" rel="noopener">${IC.wa} WhatsApp</a></div></div></div></section>`;
-          if (TR.length)
+          if (sectionOn("about"))
+            h += `<section class="sec" id="tentang"><h2 class="H">${t("aboutH")}<span class="dot">.</span></h2><div class="about"><div class="lab">${esc(P.name)} — ${esc(L(P, "title"))}</div><div><p>${esc(L(P, "about"))}</p>
+ <div class="acts">${sectionOn("works") ? `<button class="btn btn-a" data-a="pdf">${IC.dl} ${t("pdf")}</button>` : ""}${contactOn("whatsapp") ? `<a class="btn btn-o" href="${waLink()}" target="_blank" rel="noopener">${IC.wa} WhatsApp</a>` : ""}</div></div></div></section>`;
+          if (sectionOn("travel") && TR.length)
             h += `<section class="sec" id="jejak"><h2 class="H">${t("travelH")}<span class="dot">.</span></h2><div class="trav">${TR.map(
               (x, i) => {
                 const ph = x.photos || [];
-                return `<div class="tc" ${ph.length ? `data-a="topen" data-v="${i}" style="cursor:pointer"` : ""}><div class="m">${ph.length ? `<img loading="lazy" src="${U(ph[0])}" alt="${esc(L(x, "country"))}">` : `<div class="ph">${esc(L(x, "country"))}</div>`}${ph.length > 1 ? `<div class="badge"><span>${ph.length} ${t("photos")}</span></div>` : ""}${own ? `<button class="btn btn-w btn-s own" data-a="tphoto" data-v="${i}">${t("addPhoto")}</button>` : ""}</div><h3>${esc(L(x, "country"))}</h3><div class="meta">${esc([x.city, x.year].filter(Boolean).join(" · "))}</div></div>`;
+                const travelIndex = S.travel.indexOf(x);
+                return `<div class="tc" ${ph.length ? `data-a="topen" data-v="${travelIndex}" style="cursor:pointer"` : ""}><div class="m">${ph.length ? `<img loading="lazy" src="${U(ph[0])}" alt="${esc(L(x, "country"))}">` : `<div class="ph">${esc(L(x, "country"))}</div>`}${ph.length > 1 ? `<div class="badge"><span>${ph.length} ${t("photos")}</span></div>` : ""}${own ? `<button class="btn btn-w btn-s own" data-a="tphoto" data-v="${travelIndex}">${t("addPhoto")}</button>` : ""}</div><h3>${esc(L(x, "country"))}</h3><div class="meta">${esc([x.city, x.year].filter(Boolean).join(" · "))}</div></div>`;
               },
             ).join("")}</div></section>`;
-          h += `<section class="sec"><h2 class="H">${t("skillsH")}<span class="dot">.</span></h2><div class="svc">${CATS.map((c, i) => `<button data-a="cat" data-v="${esc(c.k)}"><span class="n">${String(i + 1).padStart(2, "0")}</span><span class="t">${esc(catName(c.k))}</span><span class="d">${esc(LANG === "en" ? c.den : c.d)}</span><span class="ar">${IC.ar}</span></button>`).join("")}</div></section>`;
-          const TL = S.tools || [];
-          if (TL.length)
-            h += `<section class="sec" id="tools"><h2 class="H">${t("toolsH")}<span class="dot">.</span></h2><div class="tools">${TL.map((g) => `<div class="tgp"><div class="lab">${esc(L(g, "g"))}</div><ul>${g.items.map((x) => (typeof x === "string" ? `<li>${esc(x)}</li>` : `<li>${x.a ? `<img src="${U(x.a)}" alt="">` : `<i class="tl">${esc((x.n || "?").replace(/^Adobe /, "")[0])}</i>`}${esc(x.n)}</li>`)).join("")}</ul></div>`).join("")}</div></section>`;
-          h += `<section class="sec" id="karya"><div class="wtop"><h2 class="H">${t("worksH")}<span class="dot">.</span></h2></div><div class="filters" id="flt"></div><div class="grid" id="grid"></div></section>`;
+          if (sectionOn("skills"))
+            h += `<section class="sec"><h2 class="H">${t("skillsH")}<span class="dot">.</span></h2><div class="svc">${services()
+              .filter(itemOn)
+              .map(
+                (c, i) =>
+                  `<button data-a="cat" data-v="${esc(c.k)}"><span class="n">${String(i + 1).padStart(2, "0")}</span><span class="t">${esc(catName(c.k))}</span><span class="d">${esc(LANG === "en" ? c.den : c.d)}</span><span class="ar">${IC.ar}</span></button>`,
+              )
+              .join("")}</div></section>`;
+          const TL = (S.tools || []).filter(itemOn);
+          if (sectionOn("tools") && TL.length)
+            h += `<section class="sec" id="tools"><h2 class="H">${t("toolsH")}<span class="dot">.</span></h2><div class="tools">${TL.map(
+              (g) =>
+                `<div class="tgp"><div class="lab">${esc(L(g, "g"))}</div><ul>${g.items
+                  .filter(itemOn)
+                  .map((x) =>
+                    typeof x === "string"
+                      ? `<li>${esc(x)}</li>`
+                      : `<li>${x.a ? `<img src="${U(x.a)}" alt="">` : `<i class="tl">${esc((x.n || "?").replace(/^Adobe /, "")[0])}</i>`}${esc(x.n)}</li>`,
+                  )
+                  .join("")}</ul></div>`,
+            ).join("")}</div></section>`;
+          if (sectionOn("works"))
+            h += `<section class="sec" id="karya"><div class="wtop"><h2 class="H">${t("worksH")}<span class="dot">.</span></h2></div><div class="filters" id="flt"></div><div class="grid" id="grid"></div></section>`;
           h += `</div>`;
-          h += `<section class="contact" id="kontak"><div class="wrap"><h2 class="H">${t("talkH")}<span class="dot">.</span></h2>
+          if (sectionOn("contact"))
+            h += `<section class="contact" id="kontak"><div class="wrap"><h2 class="H">${t("talkH")}<span class="dot">.</span></h2>
  <div class="cgrid">
- <div class="cbox"><span class="lab">WhatsApp</span><div class="v">${esc(P.waText)}</div><a class="btn btn-a" href="${waLink()}" target="_blank" rel="noopener">${IC.wa} ${t("chatNow")}</a></div>
- <div class="cbox"><span class="lab">Instagram</span><div class="v"><a href="https://instagram.com/${esc(P.ig)}" target="_blank" rel="noopener">@${esc(P.ig)}</a></div><a class="btn btn-o" href="https://instagram.com/${esc(P.ig)}" target="_blank" rel="noopener">${IC.ig} ${t("openIG")}</a></div>
- <div class="cbox"><span class="lab">Email</span><div class="v" id="em">${esc(P.email)}</div><button class="btn btn-o" data-a="copy">${t("copyEmail")}</button></div>
+ ${contactOn("whatsapp") ? `<div class="cbox"><span class="lab">WhatsApp</span><div class="v">${esc(P.waText)}</div><a class="btn btn-a" href="${waLink()}" target="_blank" rel="noopener">${IC.wa} ${t("chatNow")}</a></div>` : ""}
+ ${contactOn("instagram") ? `<div class="cbox"><span class="lab">Instagram</span><div class="v"><a href="https://instagram.com/${esc(P.ig)}" target="_blank" rel="noopener">@${esc(P.ig)}</a></div><a class="btn btn-o" href="https://instagram.com/${esc(P.ig)}" target="_blank" rel="noopener">${IC.ig} ${t("openIG")}</a></div>` : ""}
+ ${contactOn("email") ? `<div class="cbox"><span class="lab">Email</span><div class="v" id="em">${esc(P.email)}</div><button class="btn btn-o" data-a="copy">${t("copyEmail")}</button></div>` : ""}
  </div><div class="foot"><span>© ${new Date().getFullYear()} ${esc(P.name)}</span><span>${esc(L(P, "title"))}</span></div></div></section></main>`;
           if (own && dirty)
             h += `<div class="savebar"><span>${t("unsaved")}</span><button class="btn btn-o btn-s" data-a="discard">${t("discard")}</button><button class="btn btn-a btn-s" data-a="save">${t("save")}</button></div>`;
@@ -2482,7 +2525,9 @@
           setTimeout(sync, 1200);
         }
         function renderWorks() {
-          const cat = CATS.find((c) => c.k === F.cat);
+          if (!sectionOn("works")) return;
+          const visibleServices = services().filter(itemOn);
+          const cat = visibleServices.find((c) => c.k === F.cat);
           const subs = cat
             ? cat.subs
                 .map((x) => x[0])
@@ -2490,8 +2535,8 @@
                   S.works.some((w) => w.cat === cat.k && w.sub === s),
                 )
             : [];
-          const cats = CATS.filter((c) => cnt((w) => w.cat === c.k));
-          let f = `<div class="chips"><button class="chip ${F.cat === "all" ? "on" : ""}" data-a="cat" data-v="all">${t("all")}<i>${S.works.length}</i></button>${CATS.map((c) => `<button class="chip ${F.cat === c.k ? "on" : ""}" data-a="cat" data-v="${esc(c.k)}">${esc(catName(c.k))}<i>${cnt((w) => w.cat === c.k)}</i></button>`).join("")}</div>`;
+          const cats = visibleServices.filter((c) => cnt((w) => w.cat === c.k));
+          let f = `<div class="chips"><button class="chip ${F.cat === "all" ? "on" : ""}" data-a="cat" data-v="all">${t("all")}<i>${S.works.filter(itemOn).length}</i></button>${visibleServices.map((c) => `<button class="chip ${F.cat === c.k ? "on" : ""}" data-a="cat" data-v="${esc(c.k)}">${esc(catName(c.k))}<i>${cnt((w) => w.cat === c.k)}</i></button>`).join("")}</div>`;
           if (subs.length > 1)
             f += `<div class="chips sub"><button class="chip ${F.sub === "all" ? "on" : ""}" data-a="sub" data-v="all">${t("allOf")} ${esc(catName(cat.k))}</button>${subs.map((s) => `<button class="chip ${F.sub === s ? "on" : ""}" data-a="sub" data-v="${esc(s)}">${esc(subName(cat.k, s))}<i>${cnt((w) => w.cat === cat.k && w.sub === s)}</i></button>`).join("")}</div>`;
           $("#flt").innerHTML = f;
@@ -2828,7 +2873,7 @@
             title: w ? w.title : "",
             title_en: w ? w.title_en || "" : "",
             year: w ? w.year : String(new Date().getFullYear()),
-            cat: w ? w.cat : CATS[0].k,
+            cat: w ? w.cat : services()[0].k,
             sub: w ? w.sub || "" : "",
             brand: w ? w.brand || "" : "",
             desc: w ? w.desc || "" : "",
@@ -2849,7 +2894,7 @@
             document.body.appendChild(o);
             document.body.style.overflow = "hidden";
           }
-          const cat = CATS.find((c) => c.k === ED.cat);
+          const cat = services().find((c) => c.k === ED.cat);
           const subOpts = [
             ...new Set([
               ...(cat ? cat.subs.map((x) => x[0]) : []),
@@ -2860,7 +2905,12 @@
           ];
           o.innerHTML = `<div class="modal" role="dialog"><h4>${ED.id ? "Edit karya" : "Tambah karya"}<span class="dot">.</span></h4>
  <div class="two"><div class="fld"><label>Judul</label><input id="e-title" value="${esc(ED.title)}"></div><div class="fld"><label>Judul (English, opsional)</label><input id="e-title_en" value="${esc(ED.title_en)}"></div></div>
- <div class="two"><div class="fld"><label>Kategori</label><select id="e-cat">${CATS.map((c) => `<option value="${esc(c.k)}" ${c.k === ED.cat ? "selected" : ""}>${esc(c.k)}</option>`).join("")}</select></div>
+ <div class="two"><div class="fld"><label>Kategori</label><select id="e-cat">${services()
+   .map(
+     (c) =>
+       `<option value="${esc(c.k)}" ${c.k === ED.cat ? "selected" : ""}>${esc(c.k)}</option>`,
+   )
+   .join("")}</select></div>
  <div class="fld"><label>Sub-kategori</label><input id="e-sub" list="dl-sub" value="${esc(ED.sub)}" placeholder="${esc(subOpts[0] || "opsional")}"><datalist id="dl-sub">${subOpts.map((s) => `<option value="${esc(s)}">`).join("")}</datalist></div></div>
  <div class="two"><div class="fld"><label>Brand / klien</label><input id="e-brand" list="dl-br" value="${esc(ED.brand)}" placeholder="mis. Master Bagasi atau Personal"><datalist id="dl-br">${brands()
    .map((s) => `<option value="${esc(s)}">`)
@@ -3303,7 +3353,9 @@
           o.id = "pdov";
           document.body.appendChild(o);
           document.body.style.overflow = "hidden";
-          const cats = CATS.filter((c) => cnt((w) => w.cat === c.k));
+          const cats = services().filter(
+            (c) => itemOn(c) && cnt((w) => w.cat === c.k),
+          );
           o.innerHTML = `<div class="modal"><h4>${en ? "Download PDF" : "Download PDF"}<span class="dot">.</span></h4><p class="msg">${en ? "Choose what to include. A4 landscape, one work per page." : "Pilih isi portofolio. Format A4 landscape, satu karya per halaman."}</p>
  <div class="fld"><label>${en ? "Categories" : "Kategori"}</label><div class="chk">${cats.map((c) => `<label><input type="checkbox" class="pc" value="${esc(c.k)}" checked>${esc(catName(c.k))} (${cnt((w) => w.cat === c.k)})</label>`).join("")}</div></div>
  <div class="msg" id="pd-m"></div><div class="mact"><button class="btn btn-o" data-a="pdx">${t("close")}</button><button class="btn btn-a" id="pd-go">${IC.dl} ${en ? "Create PDF" : "Buat PDF"}</button></div></div>`;
@@ -3311,7 +3363,9 @@
             const sel = [...o.querySelectorAll(".pc:checked")].map(
               (x) => x.value,
             );
-            const list = S.works.filter((w) => sel.includes(w.cat));
+            const list = S.works.filter(
+              (w) => itemOn(w) && sel.includes(w.cat),
+            );
             const m = $("#pd-m");
             if (!list.length) {
               m.textContent = en
@@ -3450,7 +3504,7 @@
             .concat(P.site ? ["Web  " + P.site] : [])
             .forEach((l, i) => doc.text(pdfT(l), 14, 170 + i * 6));
           let n = 0;
-          for (const c of CATS.filter((c) => cats.includes(c.k))) {
+          for (const c of services().filter((c) => cats.includes(c.k))) {
             const ws = list.filter((w) => w.cat === c.k);
             if (!ws.length) continue;
             doc.addPage();

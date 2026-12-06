@@ -1462,6 +1462,47 @@
         flex-direction: column;
         gap: 16px;
       }
+      .content-modal {
+        width: min(820px, 100%);
+      }
+      .content-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--card);
+      }
+      .content-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-weight: 600;
+        color: var(--acc);
+      }
+      .content-row,
+      .content-buttons,
+      .content-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .content-row {
+        justify-content: space-between;
+        padding-top: 8px;
+        border-top: 1px solid var(--line);
+      }
+      .content-row > span {
+        min-width: 120px;
+        flex: 1 1 180px;
+        overflow-wrap: anywhere;
+      }
+      .content-actions {
+        padding-block: 4px;
+      }
       .modal h4 {
         margin: 0;
         font-family: "Big Shoulders Display", Impact, sans-serif;
@@ -1902,15 +1943,23 @@
           else if (!/^id|^ms/i.test(navigator.language || "")) LANG = "en";
         } catch (e) {}
         document.documentElement.lang = LANG;
-        const t = (k) => T[LANG][k] || T.id[k] || k;
+        const t = (k) => {
+          const custom = S.headings && S.headings[k];
+          return (
+            (custom && (custom[LANG] || custom.id)) ||
+            T[LANG][k] ||
+            T.id[k] ||
+            k
+          );
+        };
         const L = (o, f) =>
           LANG === "en" && o[f + "_en"] ? o[f + "_en"] : o[f] || "";
         const catName = (k) => {
-          const c = CATS.find((c) => c.k === k);
+          const c = services().find((c) => c.k === k);
           return c ? (LANG === "en" ? c.en : c.k) : k;
         };
         const subName = (k, s) => {
-          const c = CATS.find((c) => c.k === k);
+          const c = services().find((c) => c.k === k);
           const p = c && c.subs.find((x) => x[0] === s);
           return p ? (LANG === "en" ? p[1] : p[0]) : s;
         };
@@ -2029,16 +2078,48 @@
         function filtered() {
           return S.works.filter(
             (w) =>
+              itemOn(w) &&
               (F.cat === "all" || w.cat === F.cat) &&
               (F.sub === "all" || w.sub === F.sub),
           );
         }
         function cnt(fn) {
-          return S.works.filter(fn).length;
+          return S.works.filter((item) => itemOn(item) && fn(item)).length;
+        }
+        function sections() {
+          return (
+            S.contentSections || [
+              { key: "hero", name: "Profil" },
+              { key: "brands", name: "Logo brand" },
+              { key: "about", name: "Tentang" },
+              { key: "travel", name: "Perjalanan" },
+              { key: "skills", name: "Layanan" },
+              { key: "tools", name: "Tools" },
+              { key: "works", name: "Karya" },
+              { key: "contact", name: "Kontak" },
+            ]
+          );
+        }
+        function sectionOn(key) {
+          return !S.visibility || S.visibility[key] !== false;
+        }
+        function contactOn(key) {
+          return !S.contactVisibility || S.contactVisibility[key] !== false;
+        }
+        function itemOn(item) {
+          return !item || item.hidden !== true;
+        }
+        function services() {
+          return S.services || CATS;
+        }
+        function ensureServices() {
+          if (!S.services) S.services = JSON.parse(JSON.stringify(CATS));
+          return S.services;
         }
 
         function marquee() {
-          const lg = S.logos || [];
+          if (!sectionOn("brands")) return "";
+          const lg = (S.logos || []).filter(itemOn);
           if (!lg.length) return "";
           const one = lg
             .map(
@@ -2053,44 +2134,66 @@
         }
         function render() {
           const P = S.profile,
-            n = S.works.length,
+            n = S.works.filter(itemOn).length,
             own = C.owner,
-            TR = S.travel || [];
-          const cats = CATS.filter((c) => cnt((w) => w.cat === c.k));
+            TR = (S.travel || []).filter(itemOn),
+            LOGOS = (S.logos || []).filter(itemOn);
           let h = "";
           h += `<header class="nav"><div class="wrap"><a class="logo" href="#top">RENALDI<span style="color:var(--fg)">.</span></a>
- <nav><a href="#karya">${t("works")}</a><a href="#tentang">${t("about")}</a><a href="#kontak">${t("contact")}</a></nav>
+ <nav>${sectionOn("works") ? `<a href="#karya">${t("works")}</a>` : ""}${sectionOn("about") ? `<a href="#tentang">${t("about")}</a>` : ""}${sectionOn("contact") ? `<a href="#kontak">${t("contact")}</a>` : ""}</nav>
  <div class="right"><div class="lang" role="group" aria-label="Language"><button class="${LANG === "id" ? "on" : ""}" data-a="lang" data-v="id">ID</button><button class="${LANG === "en" ? "on" : ""}" data-a="lang" data-v="en">EN</button></div>
- <a class="btn btn-w wa-round" href="${waLink()}" target="_blank" rel="noopener" aria-label="WhatsApp">${IC.wa}</a></div></div></header>`;
+ ${contactOn("whatsapp") ? `<a class="btn btn-w wa-round" href="${waLink()}" target="_blank" rel="noopener" aria-label="WhatsApp">${IC.wa}</a>` : ""}</div></div></header>`;
           h += `<main id="top"><div class="wrap">`;
           if (own)
-            h += `<div class="ownbar"><button class="btn btn-o btn-s" data-a="ghout">Logout</button><span class="lab">${t("owner")}</span><button class="btn btn-a btn-s" data-a="add">${t("add")}</button><button class="btn btn-o btn-s" data-a="profile">${t("editProfile")}</button><button class="btn btn-o btn-s" data-a="logos">${t("logos")}</button><span class="msg">${t("ownerNote")}</span></div>`;
+            h += `<div class="ownbar"><button class="btn btn-o btn-s" data-a="ghout">Logout</button><span class="lab">${t("owner")}</span><button class="btn btn-a btn-s" data-a="content">Kelola konten</button><button class="btn btn-a btn-s" data-a="add">${t("add")}</button><button class="btn btn-o btn-s" data-a="profile">${t("editProfile")}</button><button class="btn btn-o btn-s" data-a="logos">${t("logos")}</button><span class="msg">${t("ownerNote")}</span></div>`;
           const RL = P.reel;
-          const ROLE = `<div class="role"><p>${esc(L(P, "title"))}</p><a class="btn btn-w" href="${waLink()}" target="_blank" rel="noopener">${IC.wa} ${t("chat")}</a></div>`;
-          h += `<section class="hero${RL ? " hasreel" : ""}"><div><h1 class="H">${esc(P.first)}<br>${esc(P.last)}<span class="dot">.</span></h1>${RL ? "" : ROLE}</div>${RL ? ROLE : ""}
+          const ROLE = `<div class="role"><p>${esc(L(P, "title"))}</p>${contactOn("whatsapp") ? `<a class="btn btn-w" href="${waLink()}" target="_blank" rel="noopener">${IC.wa} ${t("chat")}</a>` : ""}</div>`;
+          if (sectionOn("hero"))
+            h += `<section class="hero${RL ? " hasreel" : ""}"><div><h1 class="H">${esc(P.first)}<br>${esc(P.last)}<span class="dot">.</span></h1>${RL ? "" : ROLE}</div>${RL ? ROLE : ""}
  <div class="photo">${P.photo ? `<img src="${U(P.photo)}" alt="${esc(P.name)}">` : `<div class="ph">RS</div>`}${own ? `<button class="btn btn-w btn-s own" data-a="photo">${P.photo ? t("photoChange") : t("photoAdd")}</button>` : ""}</div>${RL ? `<div class="reel"><video src="${U(RL.a)}" poster="${U(RL.p)}" autoplay muted loop playsinline preload="metadata"></video><button class="snd" data-a="snd" aria-label="Sound">${IC.snd0}</button><span class="rtag">Showreel ${new Date().getFullYear()}</span></div>` : ""}</section>
- <div class="stats"><div><b data-to="${n}">0</b><span>${t("statWorks")}</span></div><div><b data-to="${(S.logos || []).length}">0</b><span>${t("statBrands")}</span></div><div><b data-to="${TR.length}">0</b><span>${t("statCountries")}</span></div></div>`;
+ <div class="stats">${sectionOn("works") ? `<div><b data-to="${n}">0</b><span>${t("statWorks")}</span></div>` : ""}${sectionOn("brands") ? `<div><b data-to="${LOGOS.length}">0</b><span>${t("statBrands")}</span></div>` : ""}${sectionOn("travel") ? `<div><b data-to="${TR.length}">0</b><span>${t("statCountries")}</span></div>` : ""}</div>`;
           h += `</div>${marquee()}<div class="wrap">`;
-          h += `<section class="sec" id="tentang"><h2 class="H">${t("aboutH")}<span class="dot">.</span></h2><div class="about"><div class="lab">${esc(P.name)} — ${esc(L(P, "title"))}</div><div><p>${esc(L(P, "about"))}</p>
- <div class="acts"><button class="btn btn-a" data-a="pdf">${IC.dl} ${t("pdf")}</button><a class="btn btn-o" href="${waLink()}" target="_blank" rel="noopener">${IC.wa} WhatsApp</a></div></div></div></section>`;
-          if (TR.length)
+          if (sectionOn("about"))
+            h += `<section class="sec" id="tentang"><h2 class="H">${t("aboutH")}<span class="dot">.</span></h2><div class="about"><div class="lab">${esc(P.name)} — ${esc(L(P, "title"))}</div><div><p>${esc(L(P, "about"))}</p>
+ <div class="acts">${sectionOn("works") ? `<button class="btn btn-a" data-a="pdf">${IC.dl} ${t("pdf")}</button>` : ""}${contactOn("whatsapp") ? `<a class="btn btn-o" href="${waLink()}" target="_blank" rel="noopener">${IC.wa} WhatsApp</a>` : ""}</div></div></div></section>`;
+          if (sectionOn("travel") && TR.length)
             h += `<section class="sec" id="jejak"><h2 class="H">${t("travelH")}<span class="dot">.</span></h2><div class="trav">${TR.map(
               (x, i) => {
                 const ph = x.photos || [];
-                return `<div class="tc" ${ph.length ? `data-a="topen" data-v="${i}" style="cursor:pointer"` : ""}><div class="m">${ph.length ? `<img loading="lazy" src="${U(ph[0])}" alt="${esc(L(x, "country"))}">` : `<div class="ph">${esc(L(x, "country"))}</div>`}${ph.length > 1 ? `<div class="badge"><span>${ph.length} ${t("photos")}</span></div>` : ""}${own ? `<button class="btn btn-w btn-s own" data-a="tphoto" data-v="${i}">${t("addPhoto")}</button>` : ""}</div><h3>${esc(L(x, "country"))}</h3><div class="meta">${esc([x.city, x.year].filter(Boolean).join(" · "))}</div></div>`;
+                const travelIndex = S.travel.indexOf(x);
+                return `<div class="tc" ${ph.length ? `data-a="topen" data-v="${travelIndex}" style="cursor:pointer"` : ""}><div class="m">${ph.length ? `<img loading="lazy" src="${U(ph[0])}" alt="${esc(L(x, "country"))}">` : `<div class="ph">${esc(L(x, "country"))}</div>`}${ph.length > 1 ? `<div class="badge"><span>${ph.length} ${t("photos")}</span></div>` : ""}${own ? `<button class="btn btn-w btn-s own" data-a="tphoto" data-v="${travelIndex}">${t("addPhoto")}</button>` : ""}</div><h3>${esc(L(x, "country"))}</h3><div class="meta">${esc([x.city, x.year].filter(Boolean).join(" · "))}</div>${x.note ? `<p class="meta">${esc(x.note)}</p>` : ""}</div>`;
               },
             ).join("")}</div></section>`;
-          h += `<section class="sec"><h2 class="H">${t("skillsH")}<span class="dot">.</span></h2><div class="svc">${CATS.map((c, i) => `<button data-a="cat" data-v="${esc(c.k)}"><span class="n">${String(i + 1).padStart(2, "0")}</span><span class="t">${esc(catName(c.k))}</span><span class="d">${esc(LANG === "en" ? c.den : c.d)}</span><span class="ar">${IC.ar}</span></button>`).join("")}</div></section>`;
-          const TL = S.tools || [];
-          if (TL.length)
-            h += `<section class="sec" id="tools"><h2 class="H">${t("toolsH")}<span class="dot">.</span></h2><div class="tools">${TL.map((g) => `<div class="tgp"><div class="lab">${esc(L(g, "g"))}</div><ul>${g.items.map((x) => (typeof x === "string" ? `<li>${esc(x)}</li>` : `<li>${x.a ? `<img src="${U(x.a)}" alt="">` : `<i class="tl">${esc((x.n || "?").replace(/^Adobe /, "")[0])}</i>`}${esc(x.n)}</li>`)).join("")}</ul></div>`).join("")}</div></section>`;
-          h += `<section class="sec" id="karya"><div class="wtop"><h2 class="H">${t("worksH")}<span class="dot">.</span></h2></div><div class="filters" id="flt"></div><div class="grid" id="grid"></div></section>`;
+          if (sectionOn("skills"))
+            h += `<section class="sec"><h2 class="H">${t("skillsH")}<span class="dot">.</span></h2><div class="svc">${services()
+              .filter(itemOn)
+              .map(
+                (c, i) =>
+                  `<button data-a="cat" data-v="${esc(c.k)}"><span class="n">${String(i + 1).padStart(2, "0")}</span><span class="t">${esc(catName(c.k))}</span><span class="d">${esc(LANG === "en" ? c.den : c.d)}</span><span class="ar">${IC.ar}</span></button>`,
+              )
+              .join("")}</div></section>`;
+          const TL = (S.tools || []).filter(itemOn);
+          if (sectionOn("tools") && TL.length)
+            h += `<section class="sec" id="tools"><h2 class="H">${t("toolsH")}<span class="dot">.</span></h2><div class="tools">${TL.map(
+              (g) =>
+                `<div class="tgp"><div class="lab">${esc(L(g, "g"))}</div><ul>${g.items
+                  .filter(itemOn)
+                  .map((x) =>
+                    typeof x === "string"
+                      ? `<li>${esc(x)}</li>`
+                      : `<li>${x.a ? `<img src="${U(x.a)}" alt="">` : `<i class="tl">${esc((x.n || "?").replace(/^Adobe /, "")[0])}</i>`}${esc(x.n)}</li>`,
+                  )
+                  .join("")}</ul></div>`,
+            ).join("")}</div></section>`;
+          if (sectionOn("works"))
+            h += `<section class="sec" id="karya"><div class="wtop"><h2 class="H">${t("worksH")}<span class="dot">.</span></h2></div><div class="filters" id="flt"></div><div class="grid" id="grid"></div></section>`;
           h += `</div>`;
-          h += `<section class="contact" id="kontak"><div class="wrap"><h2 class="H">${t("talkH")}<span class="dot">.</span></h2>
+          if (sectionOn("contact"))
+            h += `<section class="contact" id="kontak"><div class="wrap"><h2 class="H">${t("talkH")}<span class="dot">.</span></h2>
  <div class="cgrid">
- <div class="cbox"><span class="lab">WhatsApp</span><div class="v">${esc(P.waText)}</div><a class="btn btn-a" href="${waLink()}" target="_blank" rel="noopener">${IC.wa} ${t("chatNow")}</a></div>
- <div class="cbox"><span class="lab">Instagram</span><div class="v"><a href="https://instagram.com/${esc(P.ig)}" target="_blank" rel="noopener">@${esc(P.ig)}</a></div><a class="btn btn-o" href="https://instagram.com/${esc(P.ig)}" target="_blank" rel="noopener">${IC.ig} ${t("openIG")}</a></div>
- <div class="cbox"><span class="lab">Email</span><div class="v" id="em">${esc(P.email)}</div><button class="btn btn-o" data-a="copy">${t("copyEmail")}</button></div>
+ ${contactOn("whatsapp") ? `<div class="cbox"><span class="lab">WhatsApp</span><div class="v">${esc(P.waText)}</div><a class="btn btn-a" href="${waLink()}" target="_blank" rel="noopener">${IC.wa} ${t("chatNow")}</a></div>` : ""}
+ ${contactOn("instagram") ? `<div class="cbox"><span class="lab">Instagram</span><div class="v"><a href="https://instagram.com/${esc(P.ig)}" target="_blank" rel="noopener">@${esc(P.ig)}</a></div><a class="btn btn-o" href="https://instagram.com/${esc(P.ig)}" target="_blank" rel="noopener">${IC.ig} ${t("openIG")}</a></div>` : ""}
+ ${contactOn("email") ? `<div class="cbox"><span class="lab">Email</span><div class="v" id="em">${esc(P.email)}</div><button class="btn btn-o" data-a="copy">${t("copyEmail")}</button></div>` : ""}
  </div><div class="foot"><span>© ${new Date().getFullYear()} ${esc(P.name)}</span><span>${esc(L(P, "title"))}</span></div></div></section></main>`;
           if (own && dirty)
             h += `<div class="savebar"><span>${t("unsaved")}</span><button class="btn btn-o btn-s" data-a="discard">${t("discard")}</button><button class="btn btn-a btn-s" data-a="save">${t("save")}</button></div>`;
@@ -2107,6 +2210,7 @@
           anim();
           reelPlay();
           renderWorks();
+          if ($("#ctov")) renderContentManager();
         }
 
         const IOS =
@@ -2484,7 +2588,16 @@
           setTimeout(sync, 1200);
         }
         function renderWorks() {
-          const cat = CATS.find((c) => c.k === F.cat);
+          if (!sectionOn("works")) return;
+          const visibleServices = services().filter(itemOn);
+          if (
+            F.cat !== "all" &&
+            !visibleServices.some((item) => item.k === F.cat)
+          ) {
+            F.cat = "all";
+            F.sub = "all";
+          }
+          const cat = visibleServices.find((c) => c.k === F.cat);
           const subs = cat
             ? cat.subs
                 .map((x) => x[0])
@@ -2492,8 +2605,8 @@
                   S.works.some((w) => w.cat === cat.k && w.sub === s),
                 )
             : [];
-          const cats = CATS.filter((c) => cnt((w) => w.cat === c.k));
-          let f = `<div class="chips"><button class="chip ${F.cat === "all" ? "on" : ""}" data-a="cat" data-v="all">${t("all")}<i>${S.works.length}</i></button>${CATS.map((c) => `<button class="chip ${F.cat === c.k ? "on" : ""}" data-a="cat" data-v="${esc(c.k)}">${esc(catName(c.k))}<i>${cnt((w) => w.cat === c.k)}</i></button>`).join("")}</div>`;
+          const cats = visibleServices.filter((c) => cnt((w) => w.cat === c.k));
+          let f = `<div class="chips"><button class="chip ${F.cat === "all" ? "on" : ""}" data-a="cat" data-v="all">${t("all")}<i>${S.works.filter(itemOn).length}</i></button>${visibleServices.map((c) => `<button class="chip ${F.cat === c.k ? "on" : ""}" data-a="cat" data-v="${esc(c.k)}">${esc(catName(c.k))}<i>${cnt((w) => w.cat === c.k)}</i></button>`).join("")}</div>`;
           if (subs.length > 1)
             f += `<div class="chips sub"><button class="chip ${F.sub === "all" ? "on" : ""}" data-a="sub" data-v="all">${t("allOf")} ${esc(catName(cat.k))}</button>${subs.map((s) => `<button class="chip ${F.sub === s ? "on" : ""}" data-a="sub" data-v="${esc(s)}">${esc(subName(cat.k, s))}<i>${cnt((w) => w.cat === cat.k && w.sub === s)}</i></button>`).join("")}</div>`;
           $("#flt").innerHTML = f;
@@ -2815,6 +2928,369 @@
           if (!document.querySelector(".ov")) document.body.style.overflow = "";
         }
 
+        let TRAVEL_ED = null;
+        let TOOLS_ED = null;
+        let SERVICE_ED = null;
+        const TEXT_KEYS = [
+          "works",
+          "about",
+          "contact",
+          "trusted",
+          "aboutH",
+          "travelH",
+          "skillsH",
+          "toolsH",
+          "worksH",
+          "talkH",
+        ];
+        let HEADINGS_ED = null;
+        function openContentManager() {
+          renderContentManager();
+        }
+        function contentList(title, kind, list, nameOf) {
+          const addAction = {
+            travel: "travelAdd",
+            tools: "toolsAdd",
+            services: "serviceAdd",
+          }[kind];
+          const canEdit = ["travel", "tools", "services", "works"].includes(
+            kind,
+          );
+          const canDelete = canEdit;
+          return `<div class="content-group"><div class="content-heading">${title}${addAction ? ` <button class="btn btn-o btn-s" data-a="${addAction}">+ Tambah</button>` : ""}</div>${list
+            .map(
+              (item, index) =>
+                `<div class="content-row"><span>${esc(nameOf(item))}</span><div class="content-buttons">${canEdit ? `<button class="btn btn-o btn-s" data-a="${kind === "works" ? "edit" : "editItem"}" data-v="${kind}" data-i="${index}" ${kind === "works" ? `data-id="${esc(item.id)}"` : ""}>Edit</button>` : ""}${kind === "travel" ? `<button class="btn btn-o btn-s" data-a="travelPhoto" data-i="${index}">+ Foto</button>` : ""}<button class="btn btn-o btn-s" data-a="toggleItem" data-v="${kind}" data-i="${index}">${itemOn(item) ? "Sembunyikan" : "Tampilkan"}</button>${canDelete ? `<button class="btn btn-o btn-s" data-a="${kind === "works" ? "del" : "deleteItem"}" data-v="${kind}" data-i="${index}" ${kind === "works" ? `data-id="${esc(item.id)}"` : ""}>Hapus</button>` : ""}</div></div>`,
+            )
+            .join("")}</div>`;
+        }
+        function renderContentManager() {
+          let o = $("#ctov");
+          if (!o) {
+            o = document.createElement("div");
+            o.className = "ov";
+            o.id = "ctov";
+            document.body.appendChild(o);
+            document.body.style.overflow = "hidden";
+          }
+          const toggleRows = sections()
+            .map(
+              (section) =>
+                `<div class="content-row"><span>${esc(section.name)}</span><button class="btn btn-o btn-s" data-a="toggleSection" data-v="${section.key}">${sectionOn(section.key) ? "Tampil" : "Tersembunyi"}</button></div>`,
+            )
+            .join("");
+          const toolItems = (S.tools || []).flatMap((group) =>
+            (group.items || []).map((item) =>
+              typeof item === "string" ? { n: item } : item,
+            ),
+          );
+          o.innerHTML = `<div class="modal content-modal" role="dialog" aria-modal="true">
+            <h4>Kelola konten<span class="dot">.</span></h4>
+            <p class="msg">Atur tampil/sembunyi tiap segmen dan kelola item di dalamnya. Perubahan baru dipublikasikan setelah menekan Simpan.</p>
+            <div class="content-group"><div class="content-heading">Segmen portofolio</div>${toggleRows}</div>
+            <div class="content-actions">
+              <button class="btn btn-o" data-a="headingsEdit">Edit judul & label</button>
+              <button class="btn btn-o" data-a="profile">Edit profil & kontak</button>
+              <button class="btn btn-o" data-a="profilePhoto">Ganti foto profil</button>
+              <button class="btn btn-o" data-a="logos">Kelola logo brand</button>
+              <button class="btn btn-a" data-a="add">+ Tambah karya</button>
+            </div>
+            <div class="content-group"><div class="content-heading">Kontak (tampil/sembunyi)</div>${[
+              ["whatsapp", "WhatsApp"],
+              ["instagram", "Instagram"],
+              ["email", "Email"],
+            ]
+              .map(
+                ([key, label]) =>
+                  `<div class="content-row"><span>${label}</span><button class="btn btn-o btn-s" data-a="toggleContact" data-v="${key}">${contactOn(key) ? "Tampil" : "Tersembunyi"}</button></div>`,
+              )
+              .join("")}</div>
+            ${contentList("Logo brand", "logos", S.logos || [], (item) => item.name)}
+            ${contentList("Perjalanan", "travel", S.travel || [], (item) => item.country)}
+            ${contentList("Layanan", "services", services(), (item) => item.k)}
+            ${contentList("Grup tools", "tools", S.tools || [], (item) => item.g)}
+            ${contentList("Tools", "toolItems", toolItems, (item) => item.n)}
+            ${contentList("Karya", "works", S.works || [], (item) => item.title)}
+            <div class="mact">${dirty ? `<button class="btn btn-a" data-a="save">Simpan & publish</button>` : ""}<button class="btn btn-o" data-a="ctclose">Tutup</button></div>
+          </div>`;
+        }
+        function openHeadingsEditor() {
+          HEADINGS_ED = JSON.parse(JSON.stringify(S.headings || {}));
+          const o = document.createElement("div");
+          o.className = "ov";
+          o.id = "headov";
+          document.body.appendChild(o);
+          o.innerHTML = `<div class="modal content-modal" role="dialog"><h4>Edit judul & label<span class="dot">.</span></h4>
+            ${TEXT_KEYS.map(
+              (key) =>
+                `<div class="two"><div class="fld"><label>${esc(T.id[key])} (Indonesia)</label><input data-heading="${key}" data-lang="id" value="${esc((HEADINGS_ED[key] && HEADINGS_ED[key].id) || T.id[key])}"></div><div class="fld"><label>${esc(T.en[key])} (English)</label><input data-heading="${key}" data-lang="en" value="${esc((HEADINGS_ED[key] && HEADINGS_ED[key].en) || T.en[key])}"></div></div>`,
+            ).join("")}
+            <div class="mact"><button class="btn btn-o" data-a="headingsClose">Batal</button><button class="btn btn-a" data-a="headingsSave">Terapkan</button></div></div>`;
+          o.querySelectorAll("[data-heading]").forEach((input) => {
+            input.oninput = () => {
+              const { heading, lang } = input.dataset;
+              HEADINGS_ED[heading] = HEADINGS_ED[heading] || {};
+              HEADINGS_ED[heading][lang] = input.value;
+            };
+          });
+        }
+        function managerChanged() {
+          dirty = true;
+          render();
+        }
+        function toggleManagedItem(kind, index) {
+          const lists = {
+            logos: S.logos || [],
+            travel: S.travel || [],
+            services: ensureServices(),
+            tools: S.tools || [],
+            works: S.works || [],
+          };
+          if (kind === "toolItems") {
+            let target = null;
+            let offset = index;
+            for (const group of S.tools || []) {
+              const items = group.items || [];
+              if (offset < items.length) {
+                target = items[offset];
+                if (typeof target === "string") {
+                  target = { n: target };
+                  items[offset] = target;
+                }
+                break;
+              }
+              offset -= items.length;
+            }
+            if (!target) return;
+            target.hidden = itemOn(target);
+            managerChanged();
+            return;
+          }
+          const item = lists[kind] && lists[kind][index];
+          if (!item) return;
+          item.hidden = itemOn(item);
+          managerChanged();
+        }
+        function deleteManagedItem(kind, index) {
+          if (kind === "services") {
+            const list = ensureServices();
+            if (list.length <= 1) {
+              toast("Minimal harus ada satu layanan.");
+              return;
+            }
+            const removed = list[index];
+            const replacement = list.find((_, i) => i !== index);
+            S.works.forEach((work) => {
+              if (work.cat === removed.k) {
+                work.cat = replacement.k;
+                if (
+                  work.sub &&
+                  !replacement.subs.some((pair) => pair[0] === work.sub)
+                )
+                  work.sub = "";
+              }
+            });
+            list.splice(index, 1);
+          } else if (kind === "travel") S.travel.splice(index, 1);
+          else if (kind === "tools") S.tools.splice(index, 1);
+          managerChanged();
+        }
+        function openTravelEditor(index) {
+          const old = index === null ? null : (S.travel || [])[index];
+          TRAVEL_ED = {
+            index,
+            country: old ? old.country : "",
+            country_en: old ? old.country_en || "" : "",
+            city: old ? old.city || "" : "",
+            year: old ? old.year || "" : "",
+            note: old ? old.note || "" : "",
+            photos: old ? (old.photos || []).join("\n") : "",
+          };
+          drawTravelEditor();
+        }
+        function drawTravelEditor() {
+          let o = $("#travov");
+          if (!o) {
+            o = document.createElement("div");
+            o.className = "ov";
+            o.id = "travov";
+            document.body.appendChild(o);
+          }
+          o.innerHTML = `<div class="modal" role="dialog"><h4>${TRAVEL_ED.index === null ? "Tambah" : "Edit"} perjalanan<span class="dot">.</span></h4>
+            <div class="two"><div class="fld"><label>Negara</label><input id="tr-country" value="${esc(TRAVEL_ED.country)}"></div><div class="fld"><label>Negara (English)</label><input id="tr-country-en" value="${esc(TRAVEL_ED.country_en)}"></div></div>
+            <div class="two"><div class="fld"><label>Kota</label><input id="tr-city" value="${esc(TRAVEL_ED.city)}"></div><div class="fld"><label>Tahun</label><input id="tr-year" value="${esc(TRAVEL_ED.year)}"></div></div>
+            <div class="fld"><label>Catatan</label><textarea id="tr-note">${esc(TRAVEL_ED.note)}</textarea></div>
+            <div class="fld"><label>Foto (nama file, satu per baris)</label><textarea id="tr-photos">${esc(TRAVEL_ED.photos)}</textarea></div>
+            <div class="mact"><button class="btn btn-o" data-a="travelEditClose">Batal</button><button class="btn btn-a" data-a="travelEditSave">Terapkan</button></div></div>`;
+        }
+        function saveTravelEditor() {
+          const value = (id) => $("#tr-" + id).value.trim();
+          const entry = {
+            country: value("country"),
+            country_en: value("country-en"),
+            city: value("city"),
+            year: value("year"),
+            note: value("note"),
+            photos: $("#tr-photos")
+              .value.split(/\r?\n/)
+              .map((photo) => photo.trim())
+              .filter(Boolean),
+            ...(TRAVEL_ED.index !== null && S.travel[TRAVEL_ED.index].hidden
+              ? { hidden: true }
+              : {}),
+          };
+          if (!entry.country) {
+            toast("Nama negara wajib diisi.");
+            return;
+          }
+          S.travel = S.travel || [];
+          if (TRAVEL_ED.index === null) S.travel.push(entry);
+          else S.travel[TRAVEL_ED.index] = entry;
+          closeOv("#travov");
+          TRAVEL_ED = null;
+          managerChanged();
+        }
+        function openToolsEditor(index) {
+          const old = index === null ? null : (S.tools || [])[index];
+          TOOLS_ED = {
+            index,
+            g: old ? old.g : "",
+            g_en: old ? old.g_en || "" : "",
+            items: old
+              ? old.items
+                  .map((item) =>
+                    typeof item === "string"
+                      ? item
+                      : item.n + (item.a ? " | " + item.a : ""),
+                  )
+                  .join("\n")
+              : "",
+          };
+          drawToolsEditor();
+        }
+        function drawToolsEditor() {
+          let o = $("#toolov");
+          if (!o) {
+            o = document.createElement("div");
+            o.className = "ov";
+            o.id = "toolov";
+            document.body.appendChild(o);
+          }
+          o.innerHTML = `<div class="modal" role="dialog"><h4>${TOOLS_ED.index === null ? "Tambah" : "Edit"} grup tools<span class="dot">.</span></h4>
+            <div class="two"><div class="fld"><label>Nama grup</label><input id="tool-g" value="${esc(TOOLS_ED.g)}"></div><div class="fld"><label>Nama grup (English)</label><input id="tool-g-en" value="${esc(TOOLS_ED.g_en)}"></div></div>
+            <div class="fld"><label>Nama tools (satu per baris)</label><textarea id="tool-items" style="min-height:180px">${esc(TOOLS_ED.items)}</textarea></div>
+            <div class="mact"><button class="btn btn-o" data-a="toolsEditClose">Batal</button><button class="btn btn-a" data-a="toolsEditSave">Terapkan</button></div></div>`;
+        }
+        function saveToolsEditor() {
+          const old = TOOLS_ED.index === null ? null : S.tools[TOOLS_ED.index];
+          const previous = new Map(
+            (old ? old.items : []).map((item) => [
+              typeof item === "string" ? item : item.n,
+              item,
+            ]),
+          );
+          const entry = {
+            g: $("#tool-g").value.trim(),
+            g_en: $("#tool-g-en").value.trim(),
+            items: $("#tool-items")
+              .value.split(/\r?\n/)
+              .map((line) => line.split("|").map((part) => part.trim()))
+              .filter(([name]) => name)
+              .map(([name, asset]) => {
+                const oldItem = previous.get(name);
+                return oldItem
+                  ? { ...oldItem, n: name, a: asset || null }
+                  : { n: name, a: asset || null };
+              }),
+            ...(old && old.hidden ? { hidden: true } : {}),
+          };
+          if (!entry.g) {
+            toast("Nama grup wajib diisi.");
+            return;
+          }
+          S.tools = S.tools || [];
+          if (TOOLS_ED.index === null) S.tools.push(entry);
+          else S.tools[TOOLS_ED.index] = entry;
+          closeOv("#toolov");
+          TOOLS_ED = null;
+          managerChanged();
+        }
+        function openServiceEditor(index) {
+          const old = index === null ? null : services()[index];
+          SERVICE_ED = {
+            index,
+            k: old ? old.k : "",
+            en: old ? old.en || "" : "",
+            d: old ? old.d || "" : "",
+            den: old ? old.den || "" : "",
+            subs: old
+              ? old.subs.map((pair) => pair.join(" | ")).join("\n")
+              : "",
+          };
+          drawServiceEditor();
+        }
+        function drawServiceEditor() {
+          let o = $("#serviceov");
+          if (!o) {
+            o = document.createElement("div");
+            o.className = "ov";
+            o.id = "serviceov";
+            document.body.appendChild(o);
+          }
+          o.innerHTML = `<div class="modal" role="dialog"><h4>${SERVICE_ED.index === null ? "Tambah" : "Edit"} layanan<span class="dot">.</span></h4>
+            <div class="two"><div class="fld"><label>Nama (Indonesia)</label><input id="svc-k" value="${esc(SERVICE_ED.k)}"></div><div class="fld"><label>Nama (English)</label><input id="svc-en" value="${esc(SERVICE_ED.en)}"></div></div>
+            <div class="fld"><label>Deskripsi (Indonesia)</label><textarea id="svc-d">${esc(SERVICE_ED.d)}</textarea></div><div class="fld"><label>Deskripsi (English)</label><textarea id="svc-den">${esc(SERVICE_ED.den)}</textarea></div>
+            <div class="fld"><label>Subkategori (satu per baris: Indonesia | English)</label><textarea id="svc-subs">${esc(SERVICE_ED.subs)}</textarea></div>
+            <div class="mact"><button class="btn btn-o" data-a="serviceEditClose">Batal</button><button class="btn btn-a" data-a="serviceEditSave">Terapkan</button></div></div>`;
+        }
+        function saveServiceEditor() {
+          const old =
+            SERVICE_ED.index === null ? null : services()[SERVICE_ED.index];
+          const entry = {
+            k: $("#svc-k").value.trim(),
+            en: $("#svc-en").value.trim(),
+            d: $("#svc-d").value.trim(),
+            den: $("#svc-den").value.trim(),
+            subs: $("#svc-subs")
+              .value.split(/\r?\n/)
+              .map((line) => line.split("|").map((part) => part.trim()))
+              .filter((pair) => pair[0])
+              .map(([id, en]) => [id, en || id]),
+            ...(old && old.hidden ? { hidden: true } : {}),
+          };
+          if (!entry.k) {
+            toast("Nama layanan wajib diisi.");
+            return;
+          }
+          const list = ensureServices();
+          const duplicate = list.some(
+            (service, index) =>
+              index !== SERVICE_ED.index && service.k === entry.k,
+          );
+          if (duplicate) {
+            toast("Nama layanan sudah digunakan.");
+            return;
+          }
+          if (old && old.k !== entry.k) {
+            S.works.forEach((work) => {
+              if (work.cat === old.k) {
+                work.cat = entry.k;
+                if (
+                  work.sub &&
+                  !entry.subs.some((pair) => pair[0] === work.sub)
+                )
+                  work.sub = "";
+              }
+            });
+            if (F.cat === old.k) F.cat = entry.k;
+          }
+          if (SERVICE_ED.index === null) list.push(entry);
+          else list[SERVICE_ED.index] = entry;
+          closeOv("#serviceov");
+          SERVICE_ED = null;
+          managerChanged();
+        }
+
         /* owner: editor */
         function newId() {
           return (
@@ -2830,7 +3306,7 @@
             title: w ? w.title : "",
             title_en: w ? w.title_en || "" : "",
             year: w ? w.year : String(new Date().getFullYear()),
-            cat: w ? w.cat : CATS[0].k,
+            cat: w ? w.cat : services()[0].k,
             sub: w ? w.sub || "" : "",
             brand: w ? w.brand || "" : "",
             desc: w ? w.desc || "" : "",
@@ -2851,7 +3327,7 @@
             document.body.appendChild(o);
             document.body.style.overflow = "hidden";
           }
-          const cat = CATS.find((c) => c.k === ED.cat);
+          const cat = services().find((c) => c.k === ED.cat);
           const subOpts = [
             ...new Set([
               ...(cat ? cat.subs.map((x) => x[0]) : []),
@@ -2862,7 +3338,12 @@
           ];
           o.innerHTML = `<div class="modal" role="dialog"><h4>${ED.id ? "Edit karya" : "Tambah karya"}<span class="dot">.</span></h4>
  <div class="two"><div class="fld"><label>Judul</label><input id="e-title" value="${esc(ED.title)}"></div><div class="fld"><label>Judul (English, opsional)</label><input id="e-title_en" value="${esc(ED.title_en)}"></div></div>
- <div class="two"><div class="fld"><label>Kategori</label><select id="e-cat">${CATS.map((c) => `<option value="${esc(c.k)}" ${c.k === ED.cat ? "selected" : ""}>${esc(c.k)}</option>`).join("")}</select></div>
+ <div class="two"><div class="fld"><label>Kategori</label><select id="e-cat"> ${services()
+   .map(
+     (c) =>
+       `<option value="${esc(c.k)}" ${c.k === ED.cat ? "selected" : ""}>${esc(c.k)}</option>`,
+   )
+   .join("")}</select></div>
  <div class="fld"><label>Sub-kategori</label><input id="e-sub" list="dl-sub" value="${esc(ED.sub)}" placeholder="${esc(subOpts[0] || "opsional")}"><datalist id="dl-sub">${subOpts.map((s) => `<option value="${esc(s)}">`).join("")}</datalist></div></div>
  <div class="two"><div class="fld"><label>Brand / klien</label><input id="e-brand" list="dl-br" value="${esc(ED.brand)}" placeholder="mis. Master Bagasi atau Personal"><datalist id="dl-br">${brands()
    .map((s) => `<option value="${esc(s)}">`)
@@ -3024,6 +3505,7 @@
             drawEditor();
             return;
           }
+          const previous = S.works.find((item) => item.id === ED.id);
           const w = {
             id: ED.id || newId(),
             title: ED.title.trim(),
@@ -3036,6 +3518,7 @@
             desc_en: ED.desc_en.trim(),
             link: /^https?:\/\//.test(ED.link.trim()) ? ED.link.trim() : "",
             media: ED.media,
+            ...(previous && previous.hidden ? { hidden: true } : {}),
           };
           const i = S.works.findIndex((x) => x.id === w.id);
           if (i >= 0) S.works[i] = w;
@@ -3072,6 +3555,8 @@
  <div class="two"><div class="fld"><label>Nomor WhatsApp (format 62…)</label><input id="p-wa" value="${esc(P.wa)}"></div><div class="fld"><label>Username Instagram</label><input id="p-ig" value="${esc(P.ig)}"></div></div>
  <div class="fld"><label>Email</label><input id="p-email" value="${esc(P.email)}"></div>
  <div class="fld"><label>Link portofolio (dipakai di PDF)</label><input id="p-site" value="${esc(P.site || "")}"></div>
+ <div class="fld"><label>File foto profil</label><input id="p-photo" value="${esc(P.photo || "")}" placeholder="nama-file.jpg"></div>
+ <div class="two"><div class="fld"><label>File video showreel</label><input id="p-reel-a" value="${esc((P.reel && P.reel.a) || "")}" placeholder="showreel.mp4"></div><div class="fld"><label>File poster showreel</label><input id="p-reel-p" value="${esc((P.reel && P.reel.p) || "")}" placeholder="poster.jpg"></div></div>
  <div class="mact"><button class="btn btn-o" data-a="pfx">Batal</button><button class="btn btn-a" id="pfok">Terapkan</button></div></div>`;
           $("#pfok").onclick = () => {
             const g = (k) => $("#p-" + k).value.trim();
@@ -3089,6 +3574,8 @@
               ig: g("ig").replace(/^@/, ""),
               email: g("email"),
               site: g("site"),
+              photo: g("photo"),
+              reel: g("reel-a") ? { a: g("reel-a"), p: g("reel-p") } : null,
             });
             dirty = true;
             closeOv("#pfov");
@@ -3230,6 +3717,7 @@
           try {
             await C.artifact.publish();
             closeOv("#svov");
+            closeOv("#ctov");
             ORIG = JSON.stringify(S);
             dirty = false;
             render();
@@ -3305,7 +3793,9 @@
           o.id = "pdov";
           document.body.appendChild(o);
           document.body.style.overflow = "hidden";
-          const cats = CATS.filter((c) => cnt((w) => w.cat === c.k));
+          const cats = services().filter(
+            (c) => itemOn(c) && cnt((w) => w.cat === c.k),
+          );
           o.innerHTML = `<div class="modal"><h4>${en ? "Download PDF" : "Download PDF"}<span class="dot">.</span></h4><p class="msg">${en ? "Choose what to include. A4 landscape, one work per page." : "Pilih isi portofolio. Format A4 landscape, satu karya per halaman."}</p>
  <div class="fld"><label>${en ? "Categories" : "Kategori"}</label><div class="chk">${cats.map((c) => `<label><input type="checkbox" class="pc" value="${esc(c.k)}" checked>${esc(catName(c.k))} (${cnt((w) => w.cat === c.k)})</label>`).join("")}</div></div>
  <div class="msg" id="pd-m"></div><div class="mact"><button class="btn btn-o" data-a="pdx">${t("close")}</button><button class="btn btn-a" id="pd-go">${IC.dl} ${en ? "Create PDF" : "Buat PDF"}</button></div></div>`;
@@ -3313,7 +3803,9 @@
             const sel = [...o.querySelectorAll(".pc:checked")].map(
               (x) => x.value,
             );
-            const list = S.works.filter((w) => sel.includes(w.cat));
+            const list = S.works.filter(
+              (w) => itemOn(w) && sel.includes(w.cat),
+            );
             const m = $("#pd-m");
             if (!list.length) {
               m.textContent = en
@@ -3452,7 +3944,7 @@
             .concat(P.site ? ["Web  " + P.site] : [])
             .forEach((l, i) => doc.text(pdfT(l), 14, 170 + i * 6));
           let n = 0;
-          for (const c of CATS.filter((c) => cats.includes(c.k))) {
+          for (const c of services().filter((c) => cats.includes(c.k))) {
             const ws = list.filter((w) => w.cat === c.k);
             if (!ws.length) continue;
             doc.addPage();
@@ -3709,6 +4201,81 @@
             case "pdx":
               closeOv("#pdov");
               break;
+            case "content":
+              openContentManager();
+              break;
+            case "headingsEdit":
+              openHeadingsEditor();
+              break;
+            case "headingsClose":
+              closeOv("#headov");
+              HEADINGS_ED = null;
+              break;
+            case "headingsSave":
+              S.headings = HEADINGS_ED;
+              closeOv("#headov");
+              HEADINGS_ED = null;
+              managerChanged();
+              break;
+            case "ctclose":
+              closeOv("#ctov");
+              break;
+            case "toggleSection":
+              S.visibility = S.visibility || {};
+              S.visibility[v] = !sectionOn(v);
+              managerChanged();
+              break;
+            case "toggleContact":
+              S.contactVisibility = S.contactVisibility || {};
+              S.contactVisibility[v] = !contactOn(v);
+              managerChanged();
+              break;
+            case "toggleItem":
+              toggleManagedItem(v, +tg.dataset.i);
+              break;
+            case "travelAdd":
+              openTravelEditor(null);
+              break;
+            case "toolsAdd":
+              openToolsEditor(null);
+              break;
+            case "serviceAdd":
+              openServiceEditor(null);
+              break;
+            case "editItem":
+              if (v === "travel") openTravelEditor(+tg.dataset.i);
+              else if (v === "tools") openToolsEditor(+tg.dataset.i);
+              else if (v === "services") openServiceEditor(+tg.dataset.i);
+              break;
+            case "deleteItem":
+              confirmBox("Hapus item ini dari portofolio?", "Hapus", () =>
+                deleteManagedItem(v, +tg.dataset.i),
+              );
+              break;
+            case "travelPhoto":
+              pickPhoto(+tg.dataset.i);
+              break;
+            case "travelEditClose":
+              closeOv("#travov");
+              TRAVEL_ED = null;
+              break;
+            case "travelEditSave":
+              saveTravelEditor();
+              break;
+            case "toolsEditClose":
+              closeOv("#toolov");
+              TOOLS_ED = null;
+              break;
+            case "toolsEditSave":
+              saveToolsEditor();
+              break;
+            case "serviceEditClose":
+              closeOv("#serviceov");
+              SERVICE_ED = null;
+              break;
+            case "serviceEditSave":
+              saveServiceEditor();
+              break;
             case "add":
               openEditor(null);
               break;
@@ -3760,6 +4327,9 @@
             }
             case "profile":
               openProfile();
+              break;
+            case "profilePhoto":
+              pickPhoto();
               break;
             case "pfx":
               closeOv("#pfov");
