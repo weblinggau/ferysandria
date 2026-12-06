@@ -38,6 +38,14 @@
       name="description"
       content="Portofolio Renaldi Saputra: desain grafis, ilustrasi, 3D & motion, video editing, dan AI commercial."
     />
+    <meta
+      property="og:title"
+      content="Renaldi Saputra — Graphic & Motion Designer"
+    />
+    <meta
+      property="og:description"
+      content="Portofolio Renaldi Saputra: desain grafis, ilustrasi, 3D & motion, video editing, dan AI commercial."
+    />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Geist:wght@400;500;600&display=swap"
@@ -145,6 +153,12 @@
         color: var(--acc);
         text-decoration: none;
         letter-spacing: 0.01em;
+      }
+      .logo img {
+        display: block;
+        max-width: 180px;
+        max-height: 44px;
+        object-fit: contain;
       }
       .nav nav {
         display: flex;
@@ -2046,6 +2060,42 @@
         function sectionOn(key) {
           return !S.visibility || S.visibility[key] !== false;
         }
+        function applySiteMetadata() {
+          const meta = S.siteMeta || {};
+          const title = meta.title || "Renaldi Saputra — Graphic & Motion Designer";
+          const description =
+            meta.description ||
+            "Portofolio Renaldi Saputra: desain grafis, ilustrasi, 3D & motion, video editing, dan AI commercial.";
+          document.title = title;
+          const setMeta = (selector, value, attribute, name) => {
+            let element = document.head.querySelector(selector);
+            if (!element) {
+              element = document.createElement("meta");
+              element.setAttribute(attribute, name);
+              document.head.appendChild(element);
+            }
+            element.content = value;
+          };
+          setMeta('meta[name="description"]', description, "name", "description");
+          setMeta(
+            'meta[property="og:title"]',
+            meta.ogTitle || title,
+            "property",
+            "og:title",
+          );
+          setMeta(
+            'meta[property="og:description"]',
+            meta.ogDescription || description,
+            "property",
+            "og:description",
+          );
+          setMeta(
+            'meta[property="og:image"]',
+            meta.ogImage || "icon-512.png",
+            "property",
+            "og:image",
+          );
+        }
         function contactOn(key) {
           return !S.contactVisibility || S.contactVisibility[key] !== false;
         }
@@ -2071,16 +2121,23 @@
           return `<section class="brands"><div class="wrap"><div class="lab">${t("trusted")}</div></div><div class="marq"><div class="mtrack" style="--dur:${Math.max(24, lg.length * rep * 4)}s">${half}${half.replace(/class="mitem"/g, 'class="mitem" aria-hidden="true"')}</div></div></section>`;
         }
         function render() {
+          applySiteMetadata();
           const P = S.profile,
             n = S.works.filter(itemOn).length,
             own = C.owner,
             TR = (S.travel || []).filter(itemOn),
             LOGOS = (S.logos || []).filter(itemOn);
           let h = "";
-          h += `<header class="nav"><div class="wrap"><a class="logo" href="#top">RENALDI<span style="color:var(--fg)">.</span></a>
+          const header = S.header || {};
+          const logoText = header.logoText || "RENALDI";
+          const logo = header.logoImage
+            ? `<img src="${esc(header.logoImage)}" alt="${esc(logoText)}">`
+            : `${esc(logoText)}<span style="color:var(--fg)">.</span>`;
+          const whatsappHref = header.whatsappHref || waLink();
+          h += `<header class="nav"><div class="wrap"><a class="logo" href="#top" aria-label="${esc(logoText)}">${logo}</a>
  <nav>${sectionOn("works") ? `<a href="#karya">${t("works")}</a>` : ""}${sectionOn("about") ? `<a href="#tentang">${t("about")}</a>` : ""}${sectionOn("contact") ? `<a href="#kontak">${t("contact")}</a>` : ""}</nav>
  <div class="right"><div class="lang" role="group" aria-label="Language"><button class="${LANG === "id" ? "on" : ""}" data-a="lang" data-v="id">ID</button><button class="${LANG === "en" ? "on" : ""}" data-a="lang" data-v="en">EN</button></div>
- ${contactOn("whatsapp") ? `<a class="btn btn-w wa-round" href="${waLink()}" target="_blank" rel="noopener" aria-label="WhatsApp">${IC.wa}</a>` : ""}</div></div></header>`;
+ ${contactOn("whatsapp") ? `<a class="btn btn-w wa-round" href="${esc(whatsappHref)}" target="_blank" rel="noopener" aria-label="WhatsApp">${IC.wa}</a>` : ""}</div></div></header>`;
           h += `<main id="top"><div class="wrap">`;
           if (own)
             h += `<div class="ownbar"><button class="btn btn-o btn-s" data-a="ghout">Logout</button><span class="lab">${t("owner")}</span><button class="btn btn-a btn-s" data-a="add">${t("add")}</button><button class="btn btn-o btn-s" data-a="profile">${t("editProfile")}</button><button class="btn btn-o btn-s" data-a="logos">${t("logos")}</button><span class="msg">${t("ownerNote")}</span></div>`;

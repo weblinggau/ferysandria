@@ -148,6 +148,12 @@
         text-decoration: none;
         letter-spacing: 0.01em;
       }
+      .logo img {
+        display: block;
+        max-width: 180px;
+        max-height: 44px;
+        object-fit: contain;
+      }
       .nav nav {
         display: flex;
         gap: 26px;
@@ -2139,10 +2145,16 @@
             TR = (S.travel || []).filter(itemOn),
             LOGOS = (S.logos || []).filter(itemOn);
           let h = "";
-          h += `<header class="nav"><div class="wrap"><a class="logo" href="#top">RENALDI<span style="color:var(--fg)">.</span></a>
+          const header = S.header || {};
+          const logoText = header.logoText || "RENALDI";
+          const logo = header.logoImage
+            ? `<img src="${esc(header.logoImage)}" alt="${esc(logoText)}">`
+            : `${esc(logoText)}<span style="color:var(--fg)">.</span>`;
+          const whatsappHref = header.whatsappHref || waLink();
+          h += `<header class="nav"><div class="wrap"><a class="logo" href="#top" aria-label="${esc(logoText)}">${logo}</a>
  <nav>${sectionOn("works") ? `<a href="#karya">${t("works")}</a>` : ""}${sectionOn("about") ? `<a href="#tentang">${t("about")}</a>` : ""}${sectionOn("contact") ? `<a href="#kontak">${t("contact")}</a>` : ""}</nav>
  <div class="right"><div class="lang" role="group" aria-label="Language"><button class="${LANG === "id" ? "on" : ""}" data-a="lang" data-v="id">ID</button><button class="${LANG === "en" ? "on" : ""}" data-a="lang" data-v="en">EN</button></div>
- ${contactOn("whatsapp") ? `<a class="btn btn-w wa-round" href="${waLink()}" target="_blank" rel="noopener" aria-label="WhatsApp">${IC.wa}</a>` : ""}</div></div></header>`;
+ ${contactOn("whatsapp") ? `<a class="btn btn-w wa-round" href="${esc(whatsappHref)}" target="_blank" rel="noopener" aria-label="WhatsApp">${IC.wa}</a>` : ""}</div></div></header>`;
           h += `<main id="top"><div class="wrap">`;
           if (own)
             h += `<div class="ownbar"><button class="btn btn-o btn-s" data-a="ghout">Logout</button><span class="lab">${t("owner")}</span><button class="btn btn-a btn-s" data-a="content">Kelola konten</button><button class="btn btn-a btn-s" data-a="add">${t("add")}</button><button class="btn btn-o btn-s" data-a="profile">${t("editProfile")}</button><button class="btn btn-o btn-s" data-a="logos">${t("logos")}</button><span class="msg">${t("ownerNote")}</span></div>`;
@@ -2989,6 +3001,7 @@
             <p class="msg">Atur tampil/sembunyi tiap segmen dan kelola item di dalamnya. Perubahan baru dipublikasikan setelah menekan Simpan.</p>
             <div class="content-group"><div class="content-heading">Segmen portofolio</div>${toggleRows}</div>
             <div class="content-actions">
+              <button class="btn btn-o" data-a="siteSettings">Metadata & header website</button>
               <button class="btn btn-o" data-a="headingsEdit">Edit judul & label</button>
               <button class="btn btn-o" data-a="profile">Edit profil & kontak</button>
               <button class="btn btn-o" data-a="profilePhoto">Ganti foto profil</button>
@@ -3037,6 +3050,53 @@
         function managerChanged() {
           dirty = true;
           render();
+        }
+        let SITE_ED = null;
+        function openSiteSettings() {
+          SITE_ED = {
+            siteMeta: {
+              title: (S.siteMeta && S.siteMeta.title) || "Renaldi Saputra — Graphic & Motion Designer",
+              description:
+                (S.siteMeta && S.siteMeta.description) ||
+                "Portofolio Renaldi Saputra: desain grafis, ilustrasi, 3D & motion, video editing, dan AI commercial.",
+              ogTitle: (S.siteMeta && S.siteMeta.ogTitle) || "",
+              ogDescription: (S.siteMeta && S.siteMeta.ogDescription) || "",
+              ogImage: (S.siteMeta && S.siteMeta.ogImage) || "icon-512.png",
+            },
+            header: {
+              logoText: (S.header && S.header.logoText) || "RENALDI",
+              logoImage: (S.header && S.header.logoImage) || "",
+              whatsappHref: (S.header && S.header.whatsappHref) || "",
+            },
+          };
+          const o = document.createElement("div");
+          o.className = "ov";
+          o.id = "siteov";
+          o.innerHTML = `<div class="modal content-modal" role="dialog" aria-modal="true">
+            <h4>Metadata & header website<span class="dot">.</span></h4>
+            <div class="content-heading">Metadata halaman</div>
+            <div class="fld"><label>Title halaman</label><input data-site="title" value="${esc(SITE_ED.siteMeta.title)}"></div>
+            <div class="fld"><label>Deskripsi halaman</label><textarea data-site="description">${esc(SITE_ED.siteMeta.description)}</textarea></div>
+            <div class="fld"><label>OG title (opsional, default ke title halaman)</label><input data-site="ogTitle" value="${esc(SITE_ED.siteMeta.ogTitle)}"></div>
+            <div class="fld"><label>OG description (opsional, default ke deskripsi halaman)</label><textarea data-site="ogDescription">${esc(SITE_ED.siteMeta.ogDescription)}</textarea></div>
+            <div class="fld"><label>OG image URL / path</label><input data-site="ogImage" value="${esc(SITE_ED.siteMeta.ogImage)}" placeholder="https://.../preview.jpg"></div>
+            <div class="content-heading">Header website</div>
+            <div class="fld"><label>Teks logo menu atas</label><input data-header="logoText" value="${esc(SITE_ED.header.logoText)}"></div>
+            <div class="fld"><label>URL / path gambar logo (opsional; kosongkan untuk memakai teks)</label><input data-header="logoImage" value="${esc(SITE_ED.header.logoImage)}" placeholder="https://.../logo.svg"></div>
+            <div class="fld"><label>Href tombol WhatsApp menu atas (kosong = link dari nomor profil)</label><input data-header="whatsappHref" value="${esc(SITE_ED.header.whatsappHref)}" placeholder="https://wa.me/628..."></div>
+            <div class="mact"><button class="btn btn-o" data-a="siteSettingsClose">Batal</button><button class="btn btn-a" data-a="siteSettingsSave">Terapkan</button></div>
+          </div>`;
+          o.querySelectorAll("[data-site]").forEach((input) => {
+            input.oninput = () => {
+              SITE_ED.siteMeta[input.dataset.site] = input.value.trim();
+            };
+          });
+          o.querySelectorAll("[data-header]").forEach((input) => {
+            input.oninput = () => {
+              SITE_ED.header[input.dataset.header] = input.value.trim();
+            };
+          });
+          document.body.appendChild(o);
         }
         function toggleManagedItem(kind, index) {
           const lists = {
@@ -4203,6 +4263,33 @@
               break;
             case "content":
               openContentManager();
+              break;
+            case "siteSettings":
+              openSiteSettings();
+              break;
+            case "siteSettingsClose":
+              closeOv("#siteov");
+              SITE_ED = null;
+              break;
+            case "siteSettingsSave":
+              if (SITE_ED.header.whatsappHref) {
+                let href;
+                try {
+                  href = new URL(SITE_ED.header.whatsappHref);
+                } catch (e) {
+                  toast("Masukkan URL WhatsApp yang valid, atau kosongkan untuk memakai nomor profil.");
+                  return;
+                }
+                if (href.protocol !== "http:" && href.protocol !== "https:") {
+                  toast("URL tombol WhatsApp harus menggunakan http:// atau https://.");
+                  return;
+                }
+              }
+              S.siteMeta = SITE_ED.siteMeta;
+              S.header = SITE_ED.header;
+              closeOv("#siteov");
+              SITE_ED = null;
+              managerChanged();
               break;
             case "headingsEdit":
               openHeadingsEditor();
