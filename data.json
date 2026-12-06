@@ -1525,5 +1525,17 @@
    "den": "AI-driven video commercials, from 3D blocking to the final film.",
    "subs": []
   }
- ]
+ ],
+ "siteMeta": {
+  "title": "Fery Sandria - Social Media Planner",
+  "description": "Portofolio Fery Sandria: expert social media pelanner",
+  "ogTitle": "",
+  "ogDescription": "",
+  "ogImage": "icon-512.png"
+ },
+ "header": {
+  "logoText": "RENALDI",
+  "logoImage": "",
+  "whatsappHref": "https://wa.me/6282269398943"
+ }
 }
