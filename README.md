@@ -28,3 +28,9 @@ Setelah masuk admin, gunakan **Kelola konten** untuk mengatur tampil/sembunyi
 segmen dan item, mengubah judul, serta menambah, mengedit, atau menghapus karya,
 perjalanan, layanan, tools, dan logo. Perubahan baru tampil di situs setelah
 memilih **Simpan & publish**.
+
+Di menu **Metadata & header website**, admin juga dapat mengubah judul dan
+deskripsi halaman, metadata Open Graph untuk pratinjau berbagi, teks atau gambar
+logo di header, serta href tombol WhatsApp di menu atas. Untuk gambar, gunakan
+URL atau path aset yang dapat diakses situs. Href tombol WhatsApp header dapat
+diatur tersendiri; jika dikosongkan, tombol memakai nomor WhatsApp di profil.
