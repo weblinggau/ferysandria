@@ -33,18 +33,18 @@
         display: none !important;
       }
     </style>
-    <title>Renaldi Saputra — Graphic & Motion Designer</title>
+    <title>Fery Sandria — Social Media Planner</title>
     <meta
       name="description"
-      content="Portofolio Renaldi Saputra: desain grafis, ilustrasi, 3D & motion, video editing, dan AI commercial."
+      content="Portofolio Fery Sandria: Social Media Planner."
     />
     <meta
       property="og:title"
-      content="Renaldi Saputra — Graphic & Motion Designer"
+      content="Fery Sandria — Social Media Planner"
     />
     <meta
       property="og:description"
-      content="Portofolio Renaldi Saputra: desain grafis, ilustrasi, 3D & motion, video editing, dan AI commercial."
+      content="Portofolio Fery Sandria: Social Media Planner."
     />
     <link
       rel="stylesheet"
@@ -2029,8 +2029,8 @@
           "?text=" +
           encodeURIComponent(
             LANG === "en"
-              ? "Hi Renaldi, I saw your portfolio and would like to talk about a project."
-              : "Halo Renaldi, saya lihat portofolio kamu dan mau ngobrol soal project.",
+              ? "Hi Fery Sandria, I saw your portfolio and would like to talk about a project."
+              : "Halo Fery Sandria, saya lihat portofolio kamu dan mau ngobrol soal project.",
           );
         function toast(x) {
           const e = document.createElement("div");
@@ -2062,10 +2062,10 @@
         }
         function applySiteMetadata() {
           const meta = S.siteMeta || {};
-          const title = meta.title || "Renaldi Saputra — Graphic & Motion Designer";
+          const title = meta.title || "Fery Sandria - Social Media Planner, Content Creator, & Video Editor";
           const description =
             meta.description ||
-            "Portofolio Renaldi Saputra: desain grafis, ilustrasi, 3D & motion, video editing, dan AI commercial.";
+            "Portofolio Fery Sandria: social media planning, content creation, and   video editing.";
           document.title = title;
           const setMeta = (selector, value, attribute, name) => {
             let element = document.head.querySelector(selector);
@@ -2089,12 +2089,27 @@
             "property",
             "og:description",
           );
+          const ogImage = meta.ogImage || "icon-512.png";
           setMeta(
             'meta[property="og:image"]',
-            meta.ogImage || "icon-512.png",
+            /^(https?:|data:)/i.test(ogImage)
+              ? ogImage
+              : new URL(ogImage, location.href).href,
             "property",
             "og:image",
           );
+          let favicon = document.head.querySelector("link[data-site-favicon]");
+          if (meta.favicon) {
+            if (!favicon) {
+              favicon = document.createElement("link");
+              favicon.rel = "icon";
+              favicon.dataset.siteFavicon = "true";
+              document.head.appendChild(favicon);
+            }
+            favicon.href = meta.favicon;
+            if (meta.faviconType) favicon.type = meta.faviconType;
+            else favicon.removeAttribute("type");
+          } else if (favicon) favicon.remove();
         }
         function contactOn(key) {
           return !S.contactVisibility || S.contactVisibility[key] !== false;
@@ -2129,7 +2144,7 @@
             LOGOS = (S.logos || []).filter(itemOn);
           let h = "";
           const header = S.header || {};
-          const logoText = header.logoText || "RENALDI";
+          const logoText = header.logoText || "FERY SANDRIA";
           const logo = header.logoImage
             ? `<img src="${esc(header.logoImage)}" alt="${esc(logoText)}">`
             : `${esc(logoText)}<span style="color:var(--fg)">.</span>`;
@@ -2141,7 +2156,7 @@
           h += `<main id="top"><div class="wrap">`;
           if (own)
             h += `<div class="ownbar"><button class="btn btn-o btn-s" data-a="ghout">Logout</button><span class="lab">${t("owner")}</span><button class="btn btn-a btn-s" data-a="add">${t("add")}</button><button class="btn btn-o btn-s" data-a="profile">${t("editProfile")}</button><button class="btn btn-o btn-s" data-a="logos">${t("logos")}</button><span class="msg">${t("ownerNote")}</span></div>`;
-          const RL = P.reel;
+          const RL = sectionOn("showreel") ? P.reel : null;
           const ROLE = `<div class="role"><p>${esc(L(P, "title"))}</p>${contactOn("whatsapp") ? `<a class="btn btn-w" href="${waLink()}" target="_blank" rel="noopener">${IC.wa} ${t("chat")}</a>` : ""}</div>`;
           if (sectionOn("hero"))
             h += `<section class="hero${RL ? " hasreel" : ""}"><div><h1 class="H">${esc(P.first)}<br>${esc(P.last)}<span class="dot">.</span></h1>${RL ? "" : ROLE}</div>${RL ? ROLE : ""}

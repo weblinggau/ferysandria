@@ -29,6 +29,10 @@ segmen dan item, mengubah judul, serta menambah, mengedit, atau menghapus karya,
 perjalanan, layanan, tools, dan logo. Perubahan baru tampil di situs setelah
 memilih **Simpan & publish**.
 
+Di menu **Kelola konten**, segmen showreel dapat disembunyikan atau ditampilkan
+kembali serta videonya dapat diunggah (MP4/WebM, maksimal 20 MB). Upload OG
+image, logo header, dan favicon tersedia di **Metadata & header website**.
+
 Di menu **Metadata & header website**, admin juga dapat mengubah judul dan
 deskripsi halaman, metadata Open Graph untuk pratinjau berbagi, teks atau gambar
 logo di header, serta href tombol WhatsApp di menu atas. Untuk gambar, gunakan
