@@ -2993,11 +2993,6 @@
                 `<div class="content-row"><span>${esc(section.name)}</span><button class="btn btn-o btn-s" data-a="toggleSection" data-v="${section.key}">${sectionOn(section.key) ? "Tampil" : "Tersembunyi"}</button></div>`,
             )
             .join("");
-          const toolItems = (S.tools || []).flatMap((group) =>
-            (group.items || []).map((item) =>
-              typeof item === "string" ? { n: item } : item,
-            ),
-          );
           o.innerHTML = `<div class="modal content-modal" role="dialog" aria-modal="true">
             <h4>Kelola konten<span class="dot">.</span></h4>
             <p class="msg">Atur tampil/sembunyi tiap segmen dan kelola item di dalamnya. Perubahan baru dipublikasikan setelah menekan Simpan.</p>
@@ -3030,7 +3025,6 @@
             ${contentList("Perjalanan", "travel", S.travel || [], (item) => item.country)}
             ${contentList("Kategori karya & layanan", "services", services(), (item) => item.k)}
             ${contentList("Grup tools", "tools", S.tools || [], (item) => item.g)}
-            ${contentList("Tools", "toolItems", toolItems, (item) => item.n)}
             ${contentList("Karya", "works", S.works || [], (item) => item.title)}
             <div class="mact">${dirty ? `<button class="btn btn-a" data-a="save">Simpan & publish</button>` : ""}<button class="btn btn-o" data-a="ctclose">Tutup</button></div>
           </div>`;
@@ -3339,14 +3333,14 @@
             g: old ? old.g : "",
             g_en: old ? old.g_en || "" : "",
             items: old
-              ? old.items
-                  .map((item) =>
-                    typeof item === "string"
-                      ? item
-                      : item.n + (item.a ? " | " + item.a : ""),
-                  )
-                  .join("\n")
-              : "",
+              ? (old.items || []).map((item) =>
+                  typeof item === "string"
+                    ? { n: item, a: null }
+                    : JSON.parse(JSON.stringify(item)),
+                )
+              : [],
+            busy: null,
+            status: "",
           };
           drawToolsEditor();
         }
@@ -3360,30 +3354,82 @@
           }
           o.innerHTML = `<div class="modal" role="dialog"><h4>${TOOLS_ED.index === null ? "Tambah" : "Edit"} grup tools<span class="dot">.</span></h4>
             <div class="two"><div class="fld"><label>Nama grup</label><input id="tool-g" value="${esc(TOOLS_ED.g)}"></div><div class="fld"><label>Nama grup (English)</label><input id="tool-g-en" value="${esc(TOOLS_ED.g_en)}"></div></div>
-            <div class="fld"><label>Nama tools (satu per baris)</label><textarea id="tool-items" style="min-height:180px">${esc(TOOLS_ED.items)}</textarea></div>
-            <div class="mact"><button class="btn btn-o" data-a="toolsEditClose">Batal</button><button class="btn btn-a" data-a="toolsEditSave">Terapkan</button></div></div>`;
+            <div class="content-group"><div class="content-heading">Daftar tools <button class="btn btn-o btn-s" data-a="toolItemAdd" ${TOOLS_ED.busy !== null ? "disabled" : ""}>+ Tambah tool</button></div>${TOOLS_ED.items
+              .map(
+                (item, index) =>
+                  `<div class="content-row"><div style="width:52px;height:52px;display:grid;place-items:center;background:#1b1a19;border-radius:10px;flex:none">${item.a ? `<img src="${U(item.a)}" alt="" style="max-width:44px;max-height:44px;object-fit:contain">` : `<span class="tl">${esc((item.n || "?").replace(/^Adobe /, "")[0])}</span>`}</div><div class="fld" style="flex:1 1 180px"><label>Nama tool</label><input data-tool-name="${index}" value="${esc(item.n)}"></div><div class="content-buttons"><label class="btn btn-o btn-s" style="cursor:pointer">${TOOLS_ED.busy === index ? "Mengupload…" : "Upload icon"}<input type="file" accept="image/*" data-tool-icon="${index}" hidden ${TOOLS_ED.busy !== null ? "disabled" : ""}></label><button class="btn btn-o btn-s" data-a="toolItemToggle" data-i="${index}" ${TOOLS_ED.busy !== null ? "disabled" : ""}>${itemOn(item) ? "Sembunyikan" : "Tampilkan"}</button><button class="btn btn-o btn-s" data-a="toolItemDelete" data-i="${index}" ${TOOLS_ED.busy !== null ? "disabled" : ""}>Hapus</button></div></div>`,
+              )
+              .join("")}${TOOLS_ED.items.length ? "" : '<p class="msg">Belum ada tool dalam grup ini.</p>'}<div class="msg">${esc(TOOLS_ED.status)}</div></div>
+            <div class="mact"><button class="btn btn-o" data-a="toolsEditClose" ${TOOLS_ED.busy !== null ? "disabled" : ""}>Batal</button><button class="btn btn-a" data-a="toolsEditSave" ${TOOLS_ED.busy !== null ? "disabled" : ""}>Terapkan</button></div></div>`;
+          $("#tool-g").oninput = () => {
+            TOOLS_ED.g = $("#tool-g").value;
+          };
+          $("#tool-g-en").oninput = () => {
+            TOOLS_ED.g_en = $("#tool-g-en").value;
+          };
+          o.querySelectorAll("[data-tool-name]").forEach((input) => {
+            input.oninput = () => {
+              TOOLS_ED.items[+input.dataset.toolName].n = input.value;
+            };
+          });
+          o.querySelectorAll("[data-tool-icon]").forEach((input) => {
+            input.onchange = async () => {
+              const file = input.files[0];
+              if (!file) return;
+              const index = +input.dataset.toolIcon;
+              if (TOOLS_ED.busy !== null) {
+                TOOLS_ED.status = "Upload ikon lain masih berlangsung.";
+                drawToolsEditor();
+                return;
+              }
+              if (
+                !file.type.startsWith("image/") &&
+                !/\.(png|jpe?g|gif|webp|svg|ico|avif)$/i.test(file.name)
+              ) {
+                TOOLS_ED.status = "Pilih file gambar untuk ikon tool.";
+                drawToolsEditor();
+                return;
+              }
+              if (file.size > 20 * 1024 * 1024) {
+                TOOLS_ED.status = "Ukuran ikon melebihi 20 MB.";
+                drawToolsEditor();
+                return;
+              }
+              if (!C.assets) {
+                TOOLS_ED.status = "Upload hanya tersedia untuk akun pemilik.";
+                drawToolsEditor();
+                return;
+              }
+              TOOLS_ED.busy = index;
+              TOOLS_ED.status = "Mengupload ikon…";
+              drawToolsEditor();
+              try {
+                const uploaded = await C.assets.upload(file, {
+                  type: file.type,
+                });
+                TOOLS_ED.items[index].a = uploaded.id;
+                TOOLS_ED.status = "Ikon berhasil diupload.";
+              } catch (error) {
+                TOOLS_ED.status = upErr(file, error);
+              } finally {
+                if (TOOLS_ED.busy === index) TOOLS_ED.busy = null;
+                drawToolsEditor();
+              }
+            };
+          });
         }
         function saveToolsEditor() {
           const old = TOOLS_ED.index === null ? null : S.tools[TOOLS_ED.index];
-          const previous = new Map(
-            (old ? old.items : []).map((item) => [
-              typeof item === "string" ? item : item.n,
-              item,
-            ]),
-          );
           const entry = {
             g: $("#tool-g").value.trim(),
             g_en: $("#tool-g-en").value.trim(),
-            items: $("#tool-items")
-              .value.split(/\r?\n/)
-              .map((line) => line.split("|").map((part) => part.trim()))
-              .filter(([name]) => name)
-              .map(([name, asset]) => {
-                const oldItem = previous.get(name);
-                return oldItem
-                  ? { ...oldItem, n: name, a: asset || null }
-                  : { n: name, a: asset || null };
-              }),
+            items: TOOLS_ED.items
+              .map((item) => ({
+                n: item.n.trim(),
+                ...(item.a ? { a: item.a } : {}),
+                ...(item.hidden ? { hidden: true } : {}),
+              }))
+              .filter((item) => item.n),
             ...(old && old.hidden ? { hidden: true } : {}),
           };
           if (!entry.g) {
@@ -4507,6 +4553,20 @@
               break;
             case "toolsEditSave":
               saveToolsEditor();
+              break;
+            case "toolItemAdd":
+              TOOLS_ED.items.push({ n: "", a: null });
+              drawToolsEditor();
+              break;
+            case "toolItemToggle":
+              TOOLS_ED.items[+tg.dataset.i].hidden = itemOn(
+                TOOLS_ED.items[+tg.dataset.i],
+              );
+              drawToolsEditor();
+              break;
+            case "toolItemDelete":
+              TOOLS_ED.items.splice(+tg.dataset.i, 1);
+              drawToolsEditor();
               break;
             case "serviceEditClose":
               closeOv("#serviceov");

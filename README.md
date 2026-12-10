@@ -33,6 +33,10 @@ Saat menambah atau mengedit karya, kategori juga dapat ditambah, diubah, atau
 dihapus langsung dari form. Kategori yang disembunyikan di panel admin tidak
 muncul sebagai filter publik atau pilihan kategori karya baru.
 
+Pada **Grup tools**, admin dapat menambah, mengedit, menghapus, dan
+menampilkan/menyembunyikan tiap tool dalam grup. Ikon atau logo tool dapat
+diunggah langsung dari editor grup.
+
 Di menu **Kelola konten**, segmen showreel dapat disembunyikan atau ditampilkan
 kembali serta videonya dapat diunggah (MP4/WebM, maksimal 20 MB). Upload OG
 image, logo header, dan favicon tersedia di **Metadata & header website**.
