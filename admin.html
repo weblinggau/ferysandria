@@ -3028,7 +3028,7 @@
               .join("")}</div>
             ${contentList("Logo brand", "logos", S.logos || [], (item) => item.name)}
             ${contentList("Perjalanan", "travel", S.travel || [], (item) => item.country)}
-            ${contentList("Layanan", "services", services(), (item) => item.k)}
+            ${contentList("Kategori karya & layanan", "services", services(), (item) => item.k)}
             ${contentList("Grup tools", "tools", S.tools || [], (item) => item.g)}
             ${contentList("Tools", "toolItems", toolItems, (item) => item.n)}
             ${contentList("Karya", "works", S.works || [], (item) => item.title)}
@@ -3249,11 +3249,19 @@
           if (kind === "services") {
             const list = ensureServices();
             if (list.length <= 1) {
-              toast("Minimal harus ada satu layanan.");
+              toast("Minimal harus ada satu kategori.");
               return;
             }
             const removed = list[index];
             const replacement = list.find((_, i) => i !== index);
+            if (F.cat === removed.k) {
+              F.cat = replacement.k;
+              F.sub = "all";
+            }
+            if (ED && ED.cat === removed.k) {
+              ED.cat = replacement.k;
+              ED.sub = "";
+            }
             S.works.forEach((work) => {
               if (work.cat === removed.k) {
                 work.cat = replacement.k;
@@ -3411,13 +3419,14 @@
             o.id = "serviceov";
             document.body.appendChild(o);
           }
-          o.innerHTML = `<div class="modal" role="dialog"><h4>${SERVICE_ED.index === null ? "Tambah" : "Edit"} layanan<span class="dot">.</span></h4>
+          o.innerHTML = `<div class="modal" role="dialog"><h4>${SERVICE_ED.index === null ? "Tambah" : "Edit"} kategori karya<span class="dot">.</span></h4>
             <div class="two"><div class="fld"><label>Nama (Indonesia)</label><input id="svc-k" value="${esc(SERVICE_ED.k)}"></div><div class="fld"><label>Nama (English)</label><input id="svc-en" value="${esc(SERVICE_ED.en)}"></div></div>
             <div class="fld"><label>Deskripsi (Indonesia)</label><textarea id="svc-d">${esc(SERVICE_ED.d)}</textarea></div><div class="fld"><label>Deskripsi (English)</label><textarea id="svc-den">${esc(SERVICE_ED.den)}</textarea></div>
             <div class="fld"><label>Subkategori (satu per baris: Indonesia | English)</label><textarea id="svc-subs">${esc(SERVICE_ED.subs)}</textarea></div>
             <div class="mact"><button class="btn btn-o" data-a="serviceEditClose">Batal</button><button class="btn btn-a" data-a="serviceEditSave">Terapkan</button></div></div>`;
         }
         function saveServiceEditor() {
+          const returnToWorkEditor = Boolean($("#edov"));
           const old =
             SERVICE_ED.index === null ? null : services()[SERVICE_ED.index];
           const entry = {
@@ -3433,7 +3442,7 @@
             ...(old && old.hidden ? { hidden: true } : {}),
           };
           if (!entry.k) {
-            toast("Nama layanan wajib diisi.");
+            toast("Nama kategori wajib diisi.");
             return;
           }
           const list = ensureServices();
@@ -3442,7 +3451,7 @@
               index !== SERVICE_ED.index && service.k === entry.k,
           );
           if (duplicate) {
-            toast("Nama layanan sudah digunakan.");
+            toast("Nama kategori sudah digunakan.");
             return;
           }
           if (old && old.k !== entry.k) {
@@ -3457,12 +3466,32 @@
               }
             });
             if (F.cat === old.k) F.cat = entry.k;
+            if (ED && ED.cat === old.k) ED.cat = entry.k;
+            if (
+              ED &&
+              ED.cat === entry.k &&
+              ED.sub &&
+              !entry.subs.some((pair) => pair[0] === ED.sub)
+            )
+              ED.sub = "";
           }
-          if (SERVICE_ED.index === null) list.push(entry);
-          else list[SERVICE_ED.index] = entry;
+          if (
+            F.cat === entry.k &&
+            F.sub !== "all" &&
+            !entry.subs.some((pair) => pair[0] === F.sub)
+          )
+            F.sub = "all";
+          if (SERVICE_ED.index === null) {
+            list.push(entry);
+            if (ED && returnToWorkEditor) {
+              ED.cat = entry.k;
+              ED.sub = "";
+            }
+          } else list[SERVICE_ED.index] = entry;
           closeOv("#serviceov");
           SERVICE_ED = null;
           managerChanged();
+          if (returnToWorkEditor) drawEditor();
         }
 
         /* owner: editor */
@@ -3480,7 +3509,9 @@
             title: w ? w.title : "",
             title_en: w ? w.title_en || "" : "",
             year: w ? w.year : String(new Date().getFullYear()),
-            cat: w ? w.cat : services()[0].k,
+            cat: w
+              ? w.cat
+              : (services().find(itemOn) || services()[0] || CATS[0]).k,
             sub: w ? w.sub || "" : "",
             brand: w ? w.brand || "" : "",
             desc: w ? w.desc || "" : "",
@@ -3501,7 +3532,14 @@
             document.body.appendChild(o);
             document.body.style.overflow = "hidden";
           }
-          const cat = services().find((c) => c.k === ED.cat);
+          const categoryList = services();
+          const cat = categoryList.find((c) => c.k === ED.cat);
+          const selectableCategories = categoryList.filter(
+            (category) => itemOn(category) || category.k === ED.cat,
+          );
+          const categoryIndex = categoryList.findIndex(
+            (category) => category.k === ED.cat,
+          );
           const subOpts = [
             ...new Set([
               ...(cat ? cat.subs.map((x) => x[0]) : []),
@@ -3512,12 +3550,12 @@
           ];
           o.innerHTML = `<div class="modal" role="dialog"><h4>${ED.id ? "Edit karya" : "Tambah karya"}<span class="dot">.</span></h4>
  <div class="two"><div class="fld"><label>Judul</label><input id="e-title" value="${esc(ED.title)}"></div><div class="fld"><label>Judul (English, opsional)</label><input id="e-title_en" value="${esc(ED.title_en)}"></div></div>
- <div class="two"><div class="fld"><label>Kategori</label><select id="e-cat"> ${services()
+ <div class="two"><div class="fld"><label>Kategori</label><select id="e-cat"> ${selectableCategories
    .map(
      (c) =>
        `<option value="${esc(c.k)}" ${c.k === ED.cat ? "selected" : ""}>${esc(c.k)}</option>`,
    )
-   .join("")}</select></div>
+   .join("")}</select><div class="content-buttons"><button class="btn btn-o btn-s" data-a="workCategoryAdd">+ Kategori</button><button class="btn btn-o btn-s" data-a="workCategoryEdit" ${categoryIndex < 0 ? "disabled" : ""}>Edit kategori</button><button class="btn btn-o btn-s" data-a="workCategoryDelete" ${categoryIndex < 0 || categoryList.length <= 1 ? "disabled" : ""}>Hapus kategori</button></div></div>
  <div class="fld"><label>Sub-kategori</label><input id="e-sub" list="dl-sub" value="${esc(ED.sub)}" placeholder="${esc(subOpts[0] || "opsional")}"><datalist id="dl-sub">${subOpts.map((s) => `<option value="${esc(s)}">`).join("")}</datalist></div></div>
  <div class="two"><div class="fld"><label>Brand / klien</label><input id="e-brand" list="dl-br" value="${esc(ED.brand)}" placeholder="mis. Master Bagasi atau Personal"><datalist id="dl-br">${brands()
    .map((s) => `<option value="${esc(s)}">`)
@@ -4477,6 +4515,31 @@
             case "serviceEditSave":
               saveServiceEditor();
               break;
+            case "workCategoryAdd":
+              openServiceEditor(null);
+              break;
+            case "workCategoryEdit": {
+              const categoryIndex = services().findIndex(
+                (category) => category.k === ED.cat,
+              );
+              if (categoryIndex >= 0) openServiceEditor(categoryIndex);
+              break;
+            }
+            case "workCategoryDelete": {
+              const categoryIndex = services().findIndex(
+                (category) => category.k === ED.cat,
+              );
+              if (categoryIndex >= 0)
+                confirmBox(
+                  "Hapus kategori ini? Karya di dalamnya akan dipindahkan ke kategori lain.",
+                  "Hapus kategori",
+                  () => {
+                    deleteManagedItem("services", categoryIndex);
+                    if (ED) drawEditor();
+                  },
+                );
+              break;
+            }
             case "add":
               openEditor(null);
               break;
