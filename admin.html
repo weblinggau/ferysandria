@@ -34,10 +34,10 @@
       }
     </style>
     <meta name="robots" content="noindex" />
-    <title>Admin · Renaldi Saputra — Graphic & Motion Designer</title>
+    <title>Admin · Fery Sandria Social Media Planner</title>
     <meta
       name="description"
-      content="Portofolio Renaldi Saputra: desain grafis, ilustrasi, 3D & motion, video editing, dan AI commercial."
+      content="Portofolio Fery Sandria: Social Media Planner."
     />
     <link
       rel="stylesheet"
@@ -2093,7 +2093,7 @@
           return S.works.filter((item) => itemOn(item) && fn(item)).length;
         }
         function sections() {
-          return (
+          const configured =
             S.contentSections || [
               { key: "hero", name: "Profil" },
               { key: "brands", name: "Logo brand" },
@@ -2103,8 +2103,10 @@
               { key: "tools", name: "Tools" },
               { key: "works", name: "Karya" },
               { key: "contact", name: "Kontak" },
-            ]
-          );
+            ];
+          return configured.some((section) => section.key === "showreel")
+            ? configured
+            : [{ key: "showreel", name: "Showreel" }, ...configured];
         }
         function sectionOn(key) {
           return !S.visibility || S.visibility[key] !== false;
@@ -2158,7 +2160,7 @@
           h += `<main id="top"><div class="wrap">`;
           if (own)
             h += `<div class="ownbar"><button class="btn btn-o btn-s" data-a="ghout">Logout</button><span class="lab">${t("owner")}</span><button class="btn btn-a btn-s" data-a="content">Kelola konten</button><button class="btn btn-a btn-s" data-a="add">${t("add")}</button><button class="btn btn-o btn-s" data-a="profile">${t("editProfile")}</button><button class="btn btn-o btn-s" data-a="logos">${t("logos")}</button><span class="msg">${t("ownerNote")}</span></div>`;
-          const RL = P.reel;
+          const RL = sectionOn("showreel") ? P.reel : null;
           const ROLE = `<div class="role"><p>${esc(L(P, "title"))}</p>${contactOn("whatsapp") ? `<a class="btn btn-w" href="${waLink()}" target="_blank" rel="noopener">${IC.wa} ${t("chat")}</a>` : ""}</div>`;
           if (sectionOn("hero"))
             h += `<section class="hero${RL ? " hasreel" : ""}"><div><h1 class="H">${esc(P.first)}<br>${esc(P.last)}<span class="dot">.</span></h1>${RL ? "" : ROLE}</div>${RL ? ROLE : ""}
@@ -3000,6 +3002,12 @@
             <h4>Kelola konten<span class="dot">.</span></h4>
             <p class="msg">Atur tampil/sembunyi tiap segmen dan kelola item di dalamnya. Perubahan baru dipublikasikan setelah menekan Simpan.</p>
             <div class="content-group"><div class="content-heading">Segmen portofolio</div>${toggleRows}</div>
+            <div class="content-group">
+              <div class="content-heading">File showreel</div>
+              <p class="msg">${S.profile.reel && S.profile.reel.a ? `File saat ini: ${esc(S.profile.reel.a)}` : "Belum ada video showreel."} Unggah MP4 atau WebM (maksimal 20 MB).</p>
+              <label class="btn btn-o btn-s" style="cursor:pointer;width:max-content">Upload showreel<input type="file" accept="video/mp4,video/webm,.mp4,.webm" data-showreel-file hidden></label>
+              <div class="msg" id="showreel-upload-status"></div>
+            </div>
             <div class="content-actions">
               <button class="btn btn-o" data-a="siteSettings">Metadata & header website</button>
               <button class="btn btn-o" data-a="headingsEdit">Edit judul & label</button>
@@ -3026,6 +3034,47 @@
             ${contentList("Karya", "works", S.works || [], (item) => item.title)}
             <div class="mact">${dirty ? `<button class="btn btn-a" data-a="save">Simpan & publish</button>` : ""}<button class="btn btn-o" data-a="ctclose">Tutup</button></div>
           </div>`;
+          const showreelFile = o.querySelector("[data-showreel-file]");
+          showreelFile.onchange = async () => {
+            const file = showreelFile.files[0];
+            if (!file) return;
+            if (SHOWREEL_UPLOADING) {
+              $("#showreel-upload-status").textContent =
+                "Upload showreel sedang berlangsung.";
+              return;
+            }
+            const supported =
+              /^(video\/mp4|video\/webm)$/.test(file.type) ||
+              /\.(mp4|webm)$/i.test(file.name);
+            if (!supported) {
+              $("#showreel-upload-status").textContent =
+                "Format tidak didukung. Pilih file MP4 atau WebM.";
+              return;
+            }
+            if (file.size > 20 * 1024 * 1024) {
+              $("#showreel-upload-status").textContent =
+                "Ukuran file melebihi 20 MB.";
+              return;
+            }
+            if (!C.assets) {
+              $("#showreel-upload-status").textContent =
+                "Upload hanya tersedia untuk akun pemilik.";
+              return;
+            }
+            $("#showreel-upload-status").textContent = "Mengupload showreel…";
+            SHOWREEL_UPLOADING = true;
+            try {
+              const uploaded = await C.assets.upload(file, { type: file.type });
+              S.profile.reel = S.profile.reel || {};
+              S.profile.reel.a = uploaded.id;
+              managerChanged();
+              toast("Showreel berhasil diupload. Tekan Simpan & publish.");
+            } catch (error) {
+              $("#showreel-upload-status").textContent = upErr(file, error);
+            } finally {
+              SHOWREEL_UPLOADING = false;
+            }
+          };
         }
         function openHeadingsEditor() {
           HEADINGS_ED = JSON.parse(JSON.stringify(S.headings || {}));
@@ -3050,8 +3099,10 @@
         function managerChanged() {
           dirty = true;
           render();
+          if ($("#ctov")) renderContentManager();
         }
         let SITE_ED = null;
+        let SHOWREEL_UPLOADING = false;
         function openSiteSettings() {
           SITE_ED = {
             siteMeta: {
@@ -3062,6 +3113,8 @@
               ogTitle: (S.siteMeta && S.siteMeta.ogTitle) || "",
               ogDescription: (S.siteMeta && S.siteMeta.ogDescription) || "",
               ogImage: (S.siteMeta && S.siteMeta.ogImage) || "icon-512.png",
+              favicon: (S.siteMeta && S.siteMeta.favicon) || "",
+              faviconType: (S.siteMeta && S.siteMeta.faviconType) || "",
             },
             header: {
               logoText: (S.header && S.header.logoText) || "RENALDI",
@@ -3079,22 +3132,83 @@
             <div class="fld"><label>Deskripsi halaman</label><textarea data-site="description">${esc(SITE_ED.siteMeta.description)}</textarea></div>
             <div class="fld"><label>OG title (opsional, default ke title halaman)</label><input data-site="ogTitle" value="${esc(SITE_ED.siteMeta.ogTitle)}"></div>
             <div class="fld"><label>OG description (opsional, default ke deskripsi halaman)</label><textarea data-site="ogDescription">${esc(SITE_ED.siteMeta.ogDescription)}</textarea></div>
-            <div class="fld"><label>OG image URL / path</label><input data-site="ogImage" value="${esc(SITE_ED.siteMeta.ogImage)}" placeholder="https://.../preview.jpg"></div>
+            <div class="fld"><label>OG image URL / path</label><input data-site="ogImage" value="${esc(SITE_ED.siteMeta.ogImage)}" placeholder="https://.../preview.jpg"><label class="btn btn-o btn-s" style="cursor:pointer;width:max-content">Upload OG image<input type="file" accept="image/*" data-site-upload="ogImage" hidden></label></div>
+            <div class="fld"><label>Favicon URL / path</label><input data-site="favicon" value="${esc(SITE_ED.siteMeta.favicon)}" placeholder="Kosong = favicon bawaan"><label class="btn btn-o btn-s" style="cursor:pointer;width:max-content">Upload favicon<input type="file" accept="image/png,image/x-icon,image/vnd.microsoft.icon,image/svg+xml" data-site-upload="favicon" hidden></label></div>
             <div class="content-heading">Header website</div>
             <div class="fld"><label>Teks logo menu atas</label><input data-header="logoText" value="${esc(SITE_ED.header.logoText)}"></div>
-            <div class="fld"><label>URL / path gambar logo (opsional; kosongkan untuk memakai teks)</label><input data-header="logoImage" value="${esc(SITE_ED.header.logoImage)}" placeholder="https://.../logo.svg"></div>
+            <div class="fld"><label>URL / path gambar logo (opsional; kosongkan untuk memakai teks)</label><input data-header="logoImage" value="${esc(SITE_ED.header.logoImage)}" placeholder="https://.../logo.svg"><label class="btn btn-o btn-s" style="cursor:pointer;width:max-content">Upload logo header<input type="file" accept="image/*" data-header-upload="logoImage" hidden></label></div>
             <div class="fld"><label>Href tombol WhatsApp menu atas (kosong = link dari nomor profil)</label><input data-header="whatsappHref" value="${esc(SITE_ED.header.whatsappHref)}" placeholder="https://wa.me/628..."></div>
+            <div class="msg" id="site-upload-status"></div>
             <div class="mact"><button class="btn btn-o" data-a="siteSettingsClose">Batal</button><button class="btn btn-a" data-a="siteSettingsSave">Terapkan</button></div>
           </div>`;
           o.querySelectorAll("[data-site]").forEach((input) => {
             input.oninput = () => {
               SITE_ED.siteMeta[input.dataset.site] = input.value.trim();
+              if (input.dataset.site === "favicon")
+                SITE_ED.siteMeta.faviconType = "";
             };
           });
           o.querySelectorAll("[data-header]").forEach((input) => {
             input.oninput = () => {
               SITE_ED.header[input.dataset.header] = input.value.trim();
             };
+          });
+          const uploadSettingAsset = async (input, field, target) => {
+            const file = input.files[0];
+            if (!file) return;
+            const settings = SITE_ED;
+            if (
+              !file.type.startsWith("image/") &&
+              !/\.(png|jpe?g|gif|webp|svg|ico|avif)$/i.test(file.name)
+            ) {
+              $("#site-upload-status").textContent =
+                "Pilih file gambar yang didukung.";
+              return;
+            }
+            if (file.size > 20 * 1024 * 1024) {
+              $("#site-upload-status").textContent =
+                "Ukuran file melebihi 20 MB.";
+              return;
+            }
+            if (!C.assets) {
+              $("#site-upload-status").textContent =
+                "Upload hanya tersedia untuk akun pemilik.";
+              return;
+            }
+            $("#site-upload-status").textContent = "Mengupload gambar…";
+            try {
+              const uploaded = await C.assets.upload(file, { type: file.type });
+              const url = "media/" + encodeURIComponent(uploaded.id);
+              target[field] = url;
+              if (SITE_ED !== settings) return;
+              const valueInput = o.querySelector(
+                `[data-${target === SITE_ED.siteMeta ? "site" : "header"}="${field}"]`,
+              );
+              if (valueInput) valueInput.value = url;
+              if (target === SITE_ED.siteMeta && field === "favicon")
+                SITE_ED.siteMeta.faviconType = file.type;
+              $("#site-upload-status").textContent =
+                "Upload berhasil. Tekan Terapkan, lalu Simpan & publish.";
+            } catch (error) {
+              if (SITE_ED !== settings) return;
+              $("#site-upload-status").textContent = upErr(file, error);
+            }
+          };
+          o.querySelectorAll("[data-site-upload]").forEach((input) => {
+            input.onchange = () =>
+              uploadSettingAsset(
+                input,
+                input.dataset.siteUpload,
+                SITE_ED.siteMeta,
+              );
+          });
+          o.querySelectorAll("[data-header-upload]").forEach((input) => {
+            input.onchange = () =>
+              uploadSettingAsset(
+                input,
+                input.dataset.headerUpload,
+                SITE_ED.header,
+              );
           });
           document.body.appendChild(o);
         }
