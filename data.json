@@ -438,6 +438,6 @@
  },
  "visibility": {
   "showreel": true,
-  "skills": false
+  "skills": true
  }
 }
