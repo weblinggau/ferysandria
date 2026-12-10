@@ -29,6 +29,10 @@ segmen dan item, mengubah judul, serta menambah, mengedit, atau menghapus karya,
 perjalanan, layanan, tools, dan logo. Perubahan baru tampil di situs setelah
 memilih **Simpan & publish**.
 
+Saat menambah atau mengedit karya, kategori juga dapat ditambah, diubah, atau
+dihapus langsung dari form. Kategori yang disembunyikan di panel admin tidak
+muncul sebagai filter publik atau pilihan kategori karya baru.
+
 Di menu **Kelola konten**, segmen showreel dapat disembunyikan atau ditampilkan
 kembali serta videonya dapat diunggah (MP4/WebM, maksimal 20 MB). Upload OG
 image, logo header, dan favicon tersedia di **Metadata & header website**.

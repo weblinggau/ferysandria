@@ -2599,6 +2599,13 @@
         function renderWorks() {
           if (!sectionOn("works")) return;
           const visibleServices = services().filter(itemOn);
+          if (
+            F.cat !== "all" &&
+            !visibleServices.some((item) => item.k === F.cat)
+          ) {
+            F.cat = "all";
+            F.sub = "all";
+          }
           const cat = visibleServices.find((c) => c.k === F.cat);
           const subs = cat
             ? cat.subs
