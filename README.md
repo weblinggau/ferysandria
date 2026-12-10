@@ -1,6 +1,6 @@
-# Renaldi-Portofolio
+# Fery Sandria
 
-Portofolio Renaldi Saputra.
+Portofolio Fery Sandria.
 
 ## Menjalankan secara lokal
 
